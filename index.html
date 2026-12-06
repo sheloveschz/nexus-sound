@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <meta name="description" content="NEXUS SOUND — твоя музыкальная библиотека.">
-<meta name="application-name" content="NEXUS SOUND 5.1.0"><title>NEXUS SOUND 5.1.0 — Music Space</title>
+<meta name="application-name" content="NEXUS SOUND 5.1.1"><title>NEXUS SOUND 5.1.1 — Music Space</title>
 <style>
 :root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--line:#292929;--muted:#929292;--orange:#ff5500;--orange2:#ff7a36;--text:#fff;--green:#68d391}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -128,7 +128,7 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 <div class="playerbox" id="playerbox"><div class="eyebrow">NEXUS PLAYER</div><div class="now-title" id="playingTitle">Выбери трек для воспроизведения</div><div class="now-sub" id="playingSub">SoundCloud embedded player</div><div id="player"></div><div class="playlist-actions"><button class="secondary" id="playPrevious">◀ Предыдущий</button><button id="playNext">Следующий ▶</button><button class="ghost" id="stopPlayer">Остановить</button></div></div>
 </section>
 </main>
-<div class="footer">NEXUS SOUND 5.1.0 · ONE SEARCH. MANY SOURCES.</div><div id="toast" class="toast"></div>
+<div class="footer">NEXUS SOUND 5.1.1 · ONE SEARCH. MANY SOURCES.</div><div id="toast" class="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
 function read(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch(e){return fallback}}
@@ -219,7 +219,8 @@ function playYoutube(videoId,title,channel){
  $('playerStatus').textContent='YouTube · нажми ▶ в плеере';
  $('playerbox')?.scrollIntoView?.({behavior:'smooth',block:'center'});
 }
-\nlet jamendoSearchRequest=0;
+
+let jamendoSearchRequest=0;
 function saveJamendoClientId(){
  const value=$('jamendoClientId').value.trim();
  if(!value){notify('Введи Client ID Jamendo');return}
