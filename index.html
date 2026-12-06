@@ -191,13 +191,42 @@ async function searchJamendo(){
  const clientId=localStorage.getItem('nexusJamendoClientId');
  if(!clientId){notify('Добавь Jamendo Client ID в разделе «Данные»');switchTab('settings');$('jamendoClientId').focus();return}
  const request=++jamendoSearchRequest;
- $('jamendoStatus').textContent='Ищем…';
+ $('jamendoStatus').textContent='Ищем треки и исполнителей…';
  $('jamendoResults').innerHTML='<div class="empty">Ищем в каталоге Jamendo…</div>';
  try{
-  const data=await jamendoJsonp({client_id:clientId,search:query,limit:20,type:'single albumtrack',audioformat:'mp32',imagesize:100,include:'licenses'});
+  // Основной полнотекстовый поиск + отдельный поиск по именам исполнителей.
+  const [trackResponse,artistResponse]=await Promise.allSettled([
+   jamendoJsonp({client_id:clientId,search:query,limit:20,type:'single albumtrack',audioformat:'mp32',imagesize:100,include:'licenses'}),
+   jamendoJsonp({client_id:clientId,namesearch:query,limit:5,hasimage:true})
+  ]);
   if(request!==jamendoSearchRequest)return;
-  if(!data||!data.headers||data.headers.status!=='success')throw new Error(data?.headers?.error_message||'Ошибка ответа Jamendo');
-  const tracks=(data.results||[]).filter(t=>t.audio);
+  let tracks=[];
+  if(trackResponse.status==='fulfilled'&&trackResponse.value?.headers?.status==='success'){
+   tracks.push(...(trackResponse.value.results||[]));
+  }
+  // Если найдено имя артиста, отдельно загружаем его каталог треков.
+  if(artistResponse.status==='fulfilled'&&artistResponse.value?.headers?.status==='success'){
+   const artists=artistResponse.value.results||[];
+   const artistTracks=await Promise.allSettled(artists.slice(0,5).map(artist=>
+    jamendoJsonp({client_id:clientId,artist_id:artist.id,limit:8,type:'single albumtrack',audioformat:'mp32',imagesize:100,include:'licenses'})
+   ));
+   if(request!==jamendoSearchRequest)return;
+   artistTracks.forEach(result=>{
+    if(result.status==='fulfilled'&&result.value?.headers?.status==='success'){
+     tracks.push(...(result.value.results||[]));
+    }
+   });
+  }
+  const seen=new Set();
+  tracks=tracks.filter(track=>{
+   if(!track.audio)return false;
+   const id=String(track.id||track.shareurl||track.name+'-'+track.artist_name);
+   if(seen.has(id))return false;
+   seen.add(id);return true;
+  }).slice(0,20);
+  if(!tracks.length&&trackResponse.status==='rejected'&&artistResponse.status==='rejected'){
+   throw trackResponse.reason||artistResponse.reason||new Error('Не удалось получить ответ Jamendo');
+  }
   renderJamendoResults(tracks);
   $('jamendoStatus').textContent=tracks.length+' результатов';
  }catch(error){
