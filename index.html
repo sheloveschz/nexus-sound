@@ -51,9 +51,16 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 <div class="stat"><span>В ИСТОРИИ</span><strong id="recentCount">0</strong></div>
 </div>
 <section class="section">
-<h2>⌕ Поиск по библиотеке</h2>
-<div class="searchbox"><input id="search" placeholder="Название или ссылка на сохранённый трек"><button id="clearSearch" class="secondary">Очистить</button><button id="soundcloudSearch">SoundCloud ↗</button></div>
-<p class="small-note">Внутренний поиск работает по сохранённым трекам. Поиск по полному каталогу открывается на официальном сайте SoundCloud.</p>
+<h2>⌕ Единый музыкальный поиск</h2>
+<div class="searchbox"><input id="search" placeholder="Например: 9mice — kryptonite"><button id="clearSearch" class="secondary">Очистить</button><button id="soundcloudSearch">SoundCloud ↗</button></div>
+<div class="search-hint">⌕ Поиск по сохранённой библиотеке работает сейчас; внешние каталоги подключаются поэтапно.</div>
+<div class="source-grid" aria-label="Музыкальные источники">
+<div class="source-card"><strong><span class="source-dot ready"></span>Моя библиотека</strong><small>Избранное, история, плейлисты и очередь</small></div>
+<div class="source-card"><strong><span class="source-dot ready"></span>SoundCloud</strong><small>Официальный плеер и поиск на площадке</small></div>
+<div class="source-card"><strong><span class="source-dot planned"></span>Jamendo</strong><small>Каталог и разрешённые потоки — следующий этап</small></div>
+<div class="source-card"><strong><span class="source-dot planned"></span>Internet Archive</strong><small>Поиск публичных аудиоматериалов — следующий этап</small></div>
+</div>
+<p class="small-note">Доступность воспроизведения зависит от лицензии и ограничений конкретного источника.</p>
 <div id="searchResultsSection" class="hidden"><div class="panel"><div class="panel-head"><h3>Результаты</h3><span class="muted" id="resultCount"></span></div><div id="searchResults"></div></div></div>
 </section>
 <nav class="tabs">
