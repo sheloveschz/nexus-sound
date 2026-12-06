@@ -78,7 +78,7 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 </section>
 <section class="section">
 <div class="panel-head"><h2>Сейчас играет</h2><span class="muted" id="playerStatus">Ожидание</span></div>
-<div class="playerbox"><div class="eyebrow">NEXUS PLAYER</div><div class="now-title" id="playingTitle">Выбери трек для воспроизведения</div><div class="now-sub" id="playingSub">SoundCloud embedded player</div><div id="player"></div><div class="playlist-actions"><button class="secondary" id="playPrevious">◀ Предыдущий</button><button id="playNext">Следующий ▶</button><button class="ghost" id="stopPlayer">Остановить</button></div></div>
+<div class="playerbox" id="playerbox"><div class="eyebrow">NEXUS PLAYER</div><div class="now-title" id="playingTitle">Выбери трек для воспроизведения</div><div class="now-sub" id="playingSub">SoundCloud embedded player</div><div id="player"></div><div class="playlist-actions"><button class="secondary" id="playPrevious">◀ Предыдущий</button><button id="playNext">Следующий ▶</button><button class="ghost" id="stopPlayer">Остановить</button></div></div>
 </section>
 </main>
 <div class="footer">NEXUS SOUND 4.0 · YOUR MUSIC SPACE</div><div id="toast" class="toast"></div>
@@ -107,7 +107,51 @@ function renderAll(){favorites=favorites.filter(validUrl);recent=recent.filter(v
 function renderPlaylists(){const root=$('playlistsList');root.innerHTML='';if(!playlists.length)root.innerHTML='<div class="empty">Создай свой первый плейлист</div>';playlists.forEach(p=>{const c=document.createElement('div');c.className='playlist-card';const h=document.createElement('h3');h.textContent='♫ '+p.name;const desc=document.createElement('p');desc.className='muted';desc.textContent=p.tracks.length+' треков';const row=document.createElement('div');row.className='playlist-actions';const open=document.createElement('button');open.textContent=selectedPlaylist===p.id?'Открыт':'Открыть';open.onclick=()=>{selectedPlaylist=p.id;renderPlaylists()};const del=document.createElement('button');del.textContent='Удалить';del.className='danger';del.onclick=()=>{if(confirm('Удалить плейлист «'+p.name+'»?')){playlists=playlists.filter(x=>x.id!==p.id);if(selectedPlaylist===p.id)selectedPlaylist=null;renderAll()}};row.append(open,del);c.append(h,desc,row);root.append(c)});const area=$('playlistTracks');area.innerHTML='';const chosen=playlists.find(p=>p.id===selectedPlaylist);if(chosen){const h=document.createElement('h2');h.style.marginTop='25px';h.textContent=chosen.name;const list=document.createElement('div');area.append(h,list);renderTracks(list,chosen.tracks,'В этом плейлисте пока нет треков',{remove:url=>{chosen.tracks=chosen.tracks.filter(x=>x!==url);renderAll()}})}}
 function renderSearch(){const q=$('search').value.trim().toLowerCase();if(!q){$('searchResultsSection').classList.add('hidden');return}const found=uniqueTracks().filter(url=>titleOf(url).toLowerCase().includes(q)||url.toLowerCase().includes(q)||(meta[url]?.artist||'').toLowerCase().includes(q));$('searchResultsSection').classList.remove('hidden');$('resultCount').textContent=found.length+' найдено';renderTracks($('searchResults'),found,'Совпадений нет')}
 function searchSoundCloud(){const q=$('search').value.trim();if(!q){notify('Введи название для поиска');return}location.href='https://soundcloud.com/search?q='+encodeURIComponent(q)}
-function playTrack(url){if(!validUrl(url)){notify('Некорректная ссылка SoundCloud');return}currentUrl=url;historyIndex=recent.indexOf(url);$('playingTitle').textContent=titleOf(url);$('playingSub').textContent=meta[url]?.artist||url;$('playerStatus').textContent='Загружен';$('player').innerHTML='';const f=document.createElement('iframe');f.title='SoundCloud player';f.allow='autoplay';f.loading='lazy';f.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(url)+'&auto_play=true&visual=true&color=%23ff5500';$('player').append(f);recent=[url,...recent.filter(x=>x!==url)].slice(0,50);if(queue[0]===url)queue.shift();renderAll()}
+let playbackRequest=0;
+async function playTrack(url){
+ if(!validUrl(url)){notify('Некорректная ссылка SoundCloud');return}
+ const request=++playbackRequest;
+ currentUrl=url;
+ $('playingTitle').textContent=titleOf(url);
+ $('playingSub').textContent='Подключаем официальный плеер SoundCloud…';
+ $('playerStatus').textContent='Подключение…';
+ $('player').innerHTML='';
+ try{
+  const endpoint='https://soundcloud.com/oembed?format=json&maxheight=166&url='+encodeURIComponent(url);
+  const response=await fetch(endpoint);
+  if(!response.ok)throw new Error('oEmbed HTTP '+response.status);
+  const data=await response.json();
+  const match=String(data.html||'').match(/src=["']([^"']+)["']/i);
+  if(!match)throw new Error('SoundCloud не вернул адрес плеера');
+  if(request!==playbackRequest)return;
+  const embedUrl=new URL(match[1],'https://soundcloud.com');
+  embedUrl.searchParams.set('auto_play','true');
+  embedUrl.searchParams.set('color','#ff5500');
+  const frame=document.createElement('iframe');
+  frame.title='SoundCloud player';
+  frame.allow='autoplay; encrypted-media';
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.src=embedUrl.toString();
+  $('player').append(frame);
+  if(data.title&&!meta[url]?.title){meta[url]={...(meta[url]||{}),title:data.title};$('playingTitle').textContent=data.title}
+  $('playingSub').textContent='SoundCloud · '+url;
+  $('playerStatus').textContent='Плеер готов — нажми ▶';
+  recent=[url,...recent.filter(x=>x!==url)].slice(0,50);
+  if(queue[0]===url)queue.shift();
+  renderAll();
+  $('playerbox')?.scrollIntoView?.({behavior:'smooth',block:'center'});
+ }catch(error){
+  if(request!==playbackRequest)return;
+  $('playerStatus').textContent='Не удалось загрузить';
+  $('playingSub').textContent='SoundCloud не смог подготовить встроенный плеер для этой ссылки.';
+  const link=document.createElement('a');
+  link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+  link.textContent='Открыть трек в SoundCloud ↗';
+  link.style.cssText='display:inline-block;margin-top:12px;color:#ff7a36;font-size:13px';
+  $('player').append(link);
+  notify('Не удалось загрузить плеер. Проверь доступность трека.');
+ }
+}
 function toggleFavorite(url){favorites=favorites.includes(url)?favorites.filter(x=>x!==url):[url,...favorites];renderAll();notify(favorites.includes(url)?'Добавлено в избранное':'Удалено из избранного')}
 function removeFavorite(url){favorites=favorites.filter(x=>x!==url);renderAll()}
 function enqueue(url){if(!queue.includes(url)){queue.push(url);renderAll();notify('Добавлено в очередь')}else notify('Трек уже в очереди')}
