@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <meta name="description" content="NEXUS SOUND — твоя музыкальная библиотека.">
-<meta name="application-name" content="NEXUS SOUND 5.0.3"><title>NEXUS SOUND 5.0.3 — Music Space</title>
+<meta name="application-name" content="NEXUS SOUND 5.1.0"><title>NEXUS SOUND 5.1.0 — Music Space</title>
 <style>
 :root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--line:#292929;--muted:#929292;--orange:#ff5500;--orange2:#ff7a36;--text:#fff;--green:#68d391}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -31,18 +31,18 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 .toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:#242424;border:1px solid #414141;color:white;padding:12px 17px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30;box-shadow:0 10px 35px #0009}.toast.show{opacity:1;transform:translate(-50%,0)}
 .footer{text-align:center;color:#555;font-size:11px;padding:30px 10px}
 .small-note{font-size:11px;color:#777;line-height:1.6;margin-top:9px}
-.source-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.source-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:14px}
 .source-card{background:#151515;border:1px solid #292929;border-radius:13px;padding:12px;min-width:0}
 .source-card strong{display:block;font-size:12px}.source-card small{display:block;color:#888;font-size:10px;line-height:1.45;margin-top:5px}
 .source-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#777;margin-right:6px}
 .source-dot.ready{background:#68d391;box-shadow:0 0 8px #68d39166}.source-dot.planned{background:#ffad66}
-.jamendo-result{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #292929}
-.jamendo-result:last-child{border-bottom:0}
-.jamendo-result img{width:58px;height:58px;object-fit:cover;border-radius:11px;background:#242424;flex-shrink:0}
-.jamendo-meta{flex:1;min-width:0}.jamendo-meta strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.jamendo-result,.youtube-result{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #292929}
+.jamendo-result:last-child,.youtube-result:last-child{border-bottom:0}
+.jamendo-result img{width:58px;height:58px;object-fit:cover;border-radius:11px;background:#242424;flex-shrink:0}.youtube-result img{width:88px;height:58px;object-fit:cover;border-radius:9px;background:#242424;flex-shrink:0}
+.jamendo-meta,.youtube-meta{flex:1;min-width:0}.jamendo-meta strong{display:block;font-size:13px;overflow-wrap:anywhere}
 .jamendo-meta small{display:block;color:#999;font-size:11px;margin-top:5px;line-height:1.45}
 .jamendo-actions{display:flex;gap:6px;flex-wrap:wrap}
-.jamendo-actions button{padding:9px 11px;font-size:12px}
+.jamendo-actions button,.youtube-actions button{padding:9px 11px;font-size:12px}.youtube-actions{display:flex;gap:6px;flex-wrap:wrap}
 #jamendoAudio{width:100%;margin-top:12px;accent-color:var(--orange)}
 .api-key-row{display:flex;gap:8px;align-items:center;margin-top:10px}.api-key-row input{flex:1}
 
@@ -52,7 +52,7 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 </style>
 </head>
 <body>
-<header><div class="logo">NEXUS <span>SOUND</span><span class="version">5.0.3</span></div><div style="color:var(--orange);font-weight:900;letter-spacing:2px">N</div></header>
+<header><div class="logo">NEXUS <span>SOUND</span><span class="version">5.1.0</span></div><div style="color:var(--orange);font-weight:900;letter-spacing:2px">N</div></header>
 <main>
 <section class="hero"><div><div class="eyebrow">Your personal music space</div><h1>Твоя музыка.<br>Твои правила.</h1><p class="muted">Собирай любимые треки, создавай плейлисты и слушай в одном месте.</p></div><button class="ghost" id="exportBtn">Экспорт библиотеки ↗</button></section>
 <div class="stats">
@@ -62,16 +62,22 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 </div>
 <section class="section">
 <h2>⌕ Единый музыкальный поиск</h2>
-<div class="searchbox"><input id="search" placeholder="Например: 9mice — kryptonite"><button id="clearSearch" class="secondary">Очистить</button><button id="soundcloudSearch">SoundCloud ↗</button><button id="jamendoSearchButton" class="secondary">Jamendo</button></div>
+<div class="searchbox"><input id="search" placeholder="Например: 9mice — kryptonite"><button id="clearSearch" class="secondary">Очистить</button><button id="youtubeSearchButton">YouTube</button><button id="soundcloudSearch" class="secondary">SoundCloud ↗</button><button id="jamendoSearchButton" class="secondary">Jamendo</button></div>
 <div class="search-hint">⌕ Поиск по сохранённой библиотеке работает сейчас; внешние каталоги подключаются поэтапно.</div>
 <div class="source-grid" aria-label="Музыкальные источники">
 <div class="source-card"><strong><span class="source-dot ready"></span>Моя библиотека</strong><small>Избранное, история, плейлисты и очередь</small></div>
+<div class="source-card"><strong><span class="source-dot ready"></span>YouTube</strong><small>Поиск по музыкальным видео и официальный плеер</small></div>
 <div class="source-card"><strong><span class="source-dot ready"></span>SoundCloud</strong><small>Официальный плеер и поиск на площадке</small></div>
 <div class="source-card"><strong><span class="source-dot ready"></span>Jamendo</strong><small>Каталог и воспроизведение разрешённых потоков</small></div>
 <div class="source-card"><strong><span class="source-dot planned"></span>Internet Archive</strong><small>Поиск публичных аудиоматериалов — следующий этап</small></div>
 </div>
 <p class="small-note">Доступность воспроизведения зависит от лицензии и ограничений конкретного источника.</p>
 <div id="searchResultsSection" class="hidden"><div class="panel"><div class="panel-head"><h3>Результаты</h3><span class="muted" id="resultCount"></span></div><div id="searchResults"></div></div></div>
+<div class="panel" id="youtubePanel">
+ <div class="panel-head"><h3>YouTube · музыкальный каталог</h3><span class="muted" id="youtubeStatus">Ожидание поиска</span></div>
+ <div id="youtubeResults"><div class="empty">Введи исполнителя или название трека и нажми «YouTube»</div></div>
+ <p class="small-note">Воспроизведение идёт через официальный встроенный плеер YouTube. Некоторые видео могут быть недоступны для встраивания или в твоём регионе.</p>
+</div>
 <div class="panel" id="jamendoPanel">
  <div class="panel-head"><h3>Jamendo · независимая музыка</h3><span class="muted" id="jamendoStatus">Ожидание поиска</span></div>
  <div id="jamendoResults"><div class="empty">Введи запрос и нажми «Искать в Jamendo»</div></div>
@@ -88,7 +94,13 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 <section id="recentSection" class="section hidden"><div class="panel-head"><h2>Недавно прослушанные</h2><button class="danger" id="clearRecent">Очистить историю</button></div><div id="recentList"></div></section>
 <section id="queueSection" class="section hidden"><div class="panel-head"><h2>Очередь воспроизведения</h2><button class="secondary" id="clearQueue">Очистить</button></div><p class="muted">Добавляй треки в очередь через кнопку ☷ в карточке.</p><div id="queueList"></div></section>
 <section id="settingsSection" class="section hidden">
-<h2>Управление библиотекой</h2>
+<h2>Управление библиотекой</h2><div class="panel">
+<h3>Подключение YouTube Data API</h3>
+<p class="muted" style="margin-top:6px">Вставь API key проекта Google Cloud с включённым YouTube Data API v3. Ключ сохранится только в этом браузере.</p>
+<div class="api-key-row"><input id="youtubeApiKey" type="password" placeholder="Google API key" autocomplete="off" autocapitalize="off"><button id="saveYoutubeKey">Сохранить</button></div>
+<p class="small-note">Создать ключ: <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" style="color:#ff7a36">Google Cloud Credentials ↗</a>. Включи YouTube Data API v3. Ограничь ключ по HTTP referrer адресом <b>https://sheloveschz.github.io/*</b> и по API — только YouTube Data API v3. Не публикуй ключ и не отправляй его в чат.</p>
+</div>
+
 <div class="panel">
 <h3>Подключение Jamendo API</h3>
 <p class="muted" style="margin-top:6px">Вставь Client ID своего приложения Jamendo. Он сохранится только в этом браузере и будет использоваться для поиска каталога.</p>
@@ -116,7 +128,7 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 <div class="playerbox" id="playerbox"><div class="eyebrow">NEXUS PLAYER</div><div class="now-title" id="playingTitle">Выбери трек для воспроизведения</div><div class="now-sub" id="playingSub">SoundCloud embedded player</div><div id="player"></div><div class="playlist-actions"><button class="secondary" id="playPrevious">◀ Предыдущий</button><button id="playNext">Следующий ▶</button><button class="ghost" id="stopPlayer">Остановить</button></div></div>
 </section>
 </main>
-<div class="footer">NEXUS SOUND 5.0.3 · ONE SEARCH. MANY SOURCES.</div><div id="toast" class="toast"></div>
+<div class="footer">NEXUS SOUND 5.1.0 · ONE SEARCH. MANY SOURCES.</div><div id="toast" class="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
 function read(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch(e){return fallback}}
@@ -142,7 +154,72 @@ function renderAll(){favorites=favorites.filter(validUrl);recent=recent.filter(v
 function renderPlaylists(){const root=$('playlistsList');root.innerHTML='';if(!playlists.length)root.innerHTML='<div class="empty">Создай свой первый плейлист</div>';playlists.forEach(p=>{const c=document.createElement('div');c.className='playlist-card';const h=document.createElement('h3');h.textContent='♫ '+p.name;const desc=document.createElement('p');desc.className='muted';desc.textContent=p.tracks.length+' треков';const row=document.createElement('div');row.className='playlist-actions';const open=document.createElement('button');open.textContent=selectedPlaylist===p.id?'Открыт':'Открыть';open.onclick=()=>{selectedPlaylist=p.id;renderPlaylists()};const del=document.createElement('button');del.textContent='Удалить';del.className='danger';del.onclick=()=>{if(confirm('Удалить плейлист «'+p.name+'»?')){playlists=playlists.filter(x=>x.id!==p.id);if(selectedPlaylist===p.id)selectedPlaylist=null;renderAll()}};row.append(open,del);c.append(h,desc,row);root.append(c)});const area=$('playlistTracks');area.innerHTML='';const chosen=playlists.find(p=>p.id===selectedPlaylist);if(chosen){const h=document.createElement('h2');h.style.marginTop='25px';h.textContent=chosen.name;const list=document.createElement('div');area.append(h,list);renderTracks(list,chosen.tracks,'В этом плейлисте пока нет треков',{remove:url=>{chosen.tracks=chosen.tracks.filter(x=>x!==url);renderAll()}})}}
 function renderSearch(){const q=$('search').value.trim().toLowerCase();if(!q){$('searchResultsSection').classList.add('hidden');return}const source=sourceRegistry[0];const found=uniqueTracks().filter(url=>titleOf(url).toLowerCase().includes(q)||url.toLowerCase().includes(q)||(meta[url]?.artist||'').toLowerCase().includes(q));const normalized=found.map(url=>normalizeSearchResult({id:url,title:titleOf(url),artist:meta[url]?.artist||'',url,playback:{type:'soundcloud-embed'}},source));$('searchResultsSection').classList.remove('hidden');$('resultCount').textContent=normalized.length+' в библиотеке';renderTracks($('searchResults'),normalized.map(item=>item.url),'В сохранённой библиотеке совпадений нет. Попробуй поиск на SoundCloud.')}
 function searchSoundCloud(){const q=$('search').value.trim();if(!q){notify('Введи название для поиска');return}location.href='https://soundcloud.com/search?q='+encodeURIComponent(q)}
-let jamendoSearchRequest=0;
+let youtubeSearchRequest=0;
+function saveYoutubeApiKey(){
+ const value=$('youtubeApiKey').value.trim();
+ if(!value){notify('Введи Google API key');return}
+ localStorage.setItem('nexusYoutubeApiKey',value);
+ notify('YouTube API key сохранён на этом устройстве');
+}
+function loadYoutubeApiKey(){ $('youtubeApiKey').value=localStorage.getItem('nexusYoutubeApiKey')||''; }
+function renderYoutubeResults(items){
+ const root=$('youtubeResults');root.innerHTML='';
+ if(!items.length){root.innerHTML='<div class="empty">YouTube ничего не нашёл. Попробуй другое написание.</div>';return}
+ items.forEach(item=>{
+  const id=item.id?.videoId;if(!id)return;
+  const snippet=item.snippet||{};
+  const row=document.createElement('article');row.className='youtube-result';
+  const image=document.createElement('img');image.src=snippet.thumbnails?.medium?.url||snippet.thumbnails?.default?.url||'';image.alt='Обложка видео';image.loading='lazy';
+  const info=document.createElement('div');info.className='youtube-meta';
+  const title=document.createElement('strong');title.textContent=snippet.title||'Без названия';
+  const artist=document.createElement('small');artist.textContent=snippet.channelTitle||'YouTube';
+  info.append(title,artist);
+  const actions=document.createElement('div');actions.className='youtube-actions';
+  const play=document.createElement('button');play.textContent='▶ Слушать';play.onclick=()=>playYoutube(id,snippet.title||'YouTube',snippet.channelTitle||'');
+  const open=document.createElement('button');open.className='secondary';open.textContent='Открыть ↗';open.onclick=()=>window.open('https://www.youtube.com/watch?v='+encodeURIComponent(id),'_blank','noopener');
+  actions.append(play,open);row.append(image,info,actions);root.append(row);
+ });
+}
+async function searchYoutube(){
+ const query=$('search').value.trim();
+ if(!query){notify('Сначала введи исполнителя или название трека');return}
+ const key=localStorage.getItem('nexusYoutubeApiKey');
+ if(!key){notify('Сначала добавь YouTube API key в разделе «Данные»');switchTab('settings');$('youtubeApiKey').focus();return}
+ const request=++youtubeSearchRequest;
+ $('youtubeStatus').textContent='Ищем…';
+ $('youtubeResults').innerHTML='<div class="empty">Ищем музыку на YouTube…</div>';
+ try{
+  const params=new URLSearchParams({part:'snippet',q:query,type:'video',maxResults:'20',order:'relevance',videoEmbeddable:'true',key});
+  const response=await fetch('https://www.googleapis.com/youtube/v3/search?'+params.toString());
+  const data=await response.json();
+  if(request!==youtubeSearchRequest)return;
+  if(!response.ok)throw new Error(data?.error?.message||('YouTube API: HTTP '+response.status));
+  const items=(data.items||[]).filter(item=>item.id?.videoId);
+  renderYoutubeResults(items);
+  $('youtubeStatus').textContent=items.length+' результатов';
+ }catch(error){
+  if(request!==youtubeSearchRequest)return;
+  $('youtubeStatus').textContent='Ошибка поиска';
+  $('youtubeResults').innerHTML='<div class="empty"></div>';
+  $('youtubeResults').firstChild.textContent=error.message||'Не удалось выполнить поиск YouTube';
+  notify('Не удалось выполнить поиск YouTube. Проверь API key и настройки API.');
+ }
+}
+function playYoutube(videoId,title,channel){
+ ++playbackRequest;currentUrl=null;
+ $('player').innerHTML='';
+ const frame=document.createElement('iframe');
+ frame.title='YouTube player';
+ frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+ frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;
+ frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?playsinline=1&rel=0';
+ $('player').append(frame);
+ $('playingTitle').textContent=title;
+ $('playingSub').textContent=(channel?channel+' · ':'')+'YouTube · официальный встроенный плеер';
+ $('playerStatus').textContent='YouTube · нажми ▶ в плеере';
+ $('playerbox')?.scrollIntoView?.({behavior:'smooth',block:'center'});
+}
+\nlet jamendoSearchRequest=0;
 function saveJamendoClientId(){
  const value=$('jamendoClientId').value.trim();
  if(!value){notify('Введи Client ID Jamendo');return}
@@ -321,8 +398,8 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>swit
 $('saveJamendoKey').onclick=saveJamendoClientId;
 loadJamendoClientId();
 
-$('search').addEventListener('input',renderSearch);$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){renderSearch();searchJamendo()}if(e.key==='Escape'){$('search').value='';renderSearch()}});
-$('clearSearch').onclick=()=>{$('search').value='';renderSearch();$('search').focus()};$('soundcloudSearch').onclick=searchSoundCloud;$('jamendoSearchButton')?.addEventListener('click',searchJamendo);
+$('search').addEventListener('input',renderSearch);$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){renderSearch();searchYoutube()}if(e.key==='Escape'){$('search').value='';renderSearch()}});
+$('clearSearch').onclick=()=>{$('search').value='';renderSearch();$('search').focus()};$('soundcloudSearch').onclick=searchSoundCloud;$('youtubeSearchButton').onclick=searchYoutube;$('jamendoSearchButton')?.addEventListener('click',searchJamendo);
 $('createPlaylist').onclick=createPlaylist;$('playlistName').addEventListener('keydown',e=>{if(e.key==='Enter')createPlaylist()});
 $('addTrack').onclick=()=>addTrack(false);$('addToQueueDirect').onclick=()=>addTrack(true);$('trackUrl').addEventListener('keydown',e=>{if(e.key==='Enter')addTrack(false)});
 $('clearRecent').onclick=()=>{if(confirm('Очистить историю прослушиваний?')){recent=[];renderAll()}};
