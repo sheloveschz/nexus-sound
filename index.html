@@ -95,10 +95,10 @@ const player=document.getElementById('player');
 function searchMusic(){
 const q=document.getElementById('search').value.trim();
 if(!q)return;
-window.open(
-'https://soundcloud.com/search?q='+encodeURIComponent(q),
-'_blank'
-);
+
+window.location.href =
+'https://soundcloud.com/search?q='+
+encodeURIComponent(q);
 }
 
 document.getElementById('search').addEventListener('keydown',e=>{
