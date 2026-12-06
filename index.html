@@ -36,6 +36,16 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 .source-card strong{display:block;font-size:12px}.source-card small{display:block;color:#888;font-size:10px;line-height:1.45;margin-top:5px}
 .source-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#777;margin-right:6px}
 .source-dot.ready{background:#68d391;box-shadow:0 0 8px #68d39166}.source-dot.planned{background:#ffad66}
+.jamendo-result{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #292929}
+.jamendo-result:last-child{border-bottom:0}
+.jamendo-result img{width:58px;height:58px;object-fit:cover;border-radius:11px;background:#242424;flex-shrink:0}
+.jamendo-meta{flex:1;min-width:0}.jamendo-meta strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.jamendo-meta small{display:block;color:#999;font-size:11px;margin-top:5px;line-height:1.45}
+.jamendo-actions{display:flex;gap:6px;flex-wrap:wrap}
+.jamendo-actions button{padding:9px 11px;font-size:12px}
+#jamendoAudio{width:100%;margin-top:12px;accent-color:var(--orange)}
+.api-key-row{display:flex;gap:8px;align-items:center;margin-top:10px}.api-key-row input{flex:1}
+
 .search-hint{display:flex;align-items:center;gap:7px;color:#999;font-size:11px;margin-top:10px}
 @media(max-width:700px){.source-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){header{padding:0 18px}main{padding:27px 17px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.searchbox{flex-wrap:wrap}.searchbox input{flex-basis:100%}.searchbox button{flex:1}.track{gap:8px;padding:9px}.cover{width:46px;height:46px}.track-actions{gap:4px}.track-actions button{padding:8px;min-width:31px}.grid2{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}}
@@ -52,16 +62,20 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 </div>
 <section class="section">
 <h2>⌕ Единый музыкальный поиск</h2>
-<div class="searchbox"><input id="search" placeholder="Например: 9mice — kryptonite"><button id="clearSearch" class="secondary">Очистить</button><button id="soundcloudSearch">SoundCloud ↗</button></div>
+<div class="searchbox"><input id="search" placeholder="Например: 9mice — kryptonite"><button id="clearSearch" class="secondary">Очистить</button><button id="soundcloudSearch">SoundCloud ↗</button><button id="jamendoSearchButton" class="secondary">Jamendo</button></div>
 <div class="search-hint">⌕ Поиск по сохранённой библиотеке работает сейчас; внешние каталоги подключаются поэтапно.</div>
 <div class="source-grid" aria-label="Музыкальные источники">
 <div class="source-card"><strong><span class="source-dot ready"></span>Моя библиотека</strong><small>Избранное, история, плейлисты и очередь</small></div>
 <div class="source-card"><strong><span class="source-dot ready"></span>SoundCloud</strong><small>Официальный плеер и поиск на площадке</small></div>
-<div class="source-card"><strong><span class="source-dot planned"></span>Jamendo</strong><small>Каталог и разрешённые потоки — следующий этап</small></div>
+<div class="source-card"><strong><span class="source-dot ready"></span>Jamendo</strong><small>Каталог и воспроизведение разрешённых потоков</small></div>
 <div class="source-card"><strong><span class="source-dot planned"></span>Internet Archive</strong><small>Поиск публичных аудиоматериалов — следующий этап</small></div>
 </div>
 <p class="small-note">Доступность воспроизведения зависит от лицензии и ограничений конкретного источника.</p>
 <div id="searchResultsSection" class="hidden"><div class="panel"><div class="panel-head"><h3>Результаты</h3><span class="muted" id="resultCount"></span></div><div id="searchResults"></div></div></div>
+<div class="panel" id="jamendoPanel">
+ <div class="panel-head"><h3>Jamendo · независимая музыка</h3><span class="muted" id="jamendoStatus">Ожидание поиска</span></div>
+ <div id="jamendoResults"><div class="empty">Введи запрос и нажми «Искать в Jamendo»</div></div>
+</div>
 </section>
 <nav class="tabs">
 <button class="tab active" data-tab="favorites">♡ Избранное</button><button class="tab" data-tab="playlists">♫ Плейлисты</button><button class="tab" data-tab="recent">◷ Недавние</button><button class="tab" data-tab="queue">☷ Очередь</button><button class="tab" data-tab="settings">⚙ Данные</button>
@@ -74,7 +88,14 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 <section id="recentSection" class="section hidden"><div class="panel-head"><h2>Недавно прослушанные</h2><button class="danger" id="clearRecent">Очистить историю</button></div><div id="recentList"></div></section>
 <section id="queueSection" class="section hidden"><div class="panel-head"><h2>Очередь воспроизведения</h2><button class="secondary" id="clearQueue">Очистить</button></div><p class="muted">Добавляй треки в очередь через кнопку ☷ в карточке.</p><div id="queueList"></div></section>
 <section id="settingsSection" class="section hidden">
-<h2>Управление библиотекой</h2><div class="panel">
+<h2>Управление библиотекой</h2>
+<div class="panel">
+<h3>Подключение Jamendo API</h3>
+<p class="muted" style="margin-top:6px">Вставь Client ID своего приложения Jamendo. Он сохранится только в этом браузере и будет использоваться для поиска каталога.</p>
+<div class="api-key-row"><input id="jamendoClientId" placeholder="Jamendo Client ID" autocomplete="off" autocapitalize="off"><button id="saveJamendoKey">Сохранить</button></div>
+<p class="small-note">Получить Client ID можно в <a href="https://devportal.jamendo.com/" target="_blank" rel="noopener noreferrer" style="color:#ff7a36">Jamendo Developer Portal ↗</a>. Нужен доступ Read Only. Не вводи сюда пароль или client_secret.</p>
+</div>
+<div class="panel">
 <h3>Резервная копия</h3><p class="muted" style="margin-top:6px">Экспортируй избранное, плейлисты и историю в JSON. Потом сможешь импортировать файл на другом устройстве.</p>
 <div class="searchbox"><button id="exportBtn2">Скачать резервную копию</button><button class="secondary" id="importBtn">Импортировать JSON</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div>
 </div>
@@ -121,6 +142,86 @@ function renderAll(){favorites=favorites.filter(validUrl);recent=recent.filter(v
 function renderPlaylists(){const root=$('playlistsList');root.innerHTML='';if(!playlists.length)root.innerHTML='<div class="empty">Создай свой первый плейлист</div>';playlists.forEach(p=>{const c=document.createElement('div');c.className='playlist-card';const h=document.createElement('h3');h.textContent='♫ '+p.name;const desc=document.createElement('p');desc.className='muted';desc.textContent=p.tracks.length+' треков';const row=document.createElement('div');row.className='playlist-actions';const open=document.createElement('button');open.textContent=selectedPlaylist===p.id?'Открыт':'Открыть';open.onclick=()=>{selectedPlaylist=p.id;renderPlaylists()};const del=document.createElement('button');del.textContent='Удалить';del.className='danger';del.onclick=()=>{if(confirm('Удалить плейлист «'+p.name+'»?')){playlists=playlists.filter(x=>x.id!==p.id);if(selectedPlaylist===p.id)selectedPlaylist=null;renderAll()}};row.append(open,del);c.append(h,desc,row);root.append(c)});const area=$('playlistTracks');area.innerHTML='';const chosen=playlists.find(p=>p.id===selectedPlaylist);if(chosen){const h=document.createElement('h2');h.style.marginTop='25px';h.textContent=chosen.name;const list=document.createElement('div');area.append(h,list);renderTracks(list,chosen.tracks,'В этом плейлисте пока нет треков',{remove:url=>{chosen.tracks=chosen.tracks.filter(x=>x!==url);renderAll()}})}}
 function renderSearch(){const q=$('search').value.trim().toLowerCase();if(!q){$('searchResultsSection').classList.add('hidden');return}const source=sourceRegistry[0];const found=uniqueTracks().filter(url=>titleOf(url).toLowerCase().includes(q)||url.toLowerCase().includes(q)||(meta[url]?.artist||'').toLowerCase().includes(q));const normalized=found.map(url=>normalizeSearchResult({id:url,title:titleOf(url),artist:meta[url]?.artist||'',url,playback:{type:'soundcloud-embed'}},source));$('searchResultsSection').classList.remove('hidden');$('resultCount').textContent=normalized.length+' в библиотеке';renderTracks($('searchResults'),normalized.map(item=>item.url),'В сохранённой библиотеке совпадений нет. Попробуй поиск на SoundCloud.')}
 function searchSoundCloud(){const q=$('search').value.trim();if(!q){notify('Введи название для поиска');return}location.href='https://soundcloud.com/search?q='+encodeURIComponent(q)}
+let jamendoSearchRequest=0;
+function saveJamendoClientId(){
+ const value=$('jamendoClientId').value.trim();
+ if(!value){notify('Введи Client ID Jamendo');return}
+ localStorage.setItem('nexusJamendoClientId',value);
+ notify('Jamendo Client ID сохранён на этом устройстве');
+}
+function loadJamendoClientId(){ $('jamendoClientId').value=localStorage.getItem('nexusJamendoClientId')||''; }
+function jamendoJsonp(params){
+ return new Promise((resolve,reject)=>{
+  const callback='nexusJamendoCallback_'+Date.now()+'_'+Math.floor(Math.random()*100000);
+  const url=new URL('https://api.jamendo.com/v3.0/tracks/');
+  Object.entries(params).forEach(([key,value])=>url.searchParams.set(key,String(value)));
+  url.searchParams.set('format','json');url.searchParams.set('callback',callback);
+  const script=document.createElement('script');
+  let finished=false;
+  const cleanup=()=>{if(finished)return;finished=true;delete window[callback];script.remove();clearTimeout(timer)};
+  const timer=setTimeout(()=>{cleanup();reject(new Error('Тайм-аут Jamendo API'))},18000);
+  window[callback]=(data)=>{cleanup();resolve(data)};
+  script.onerror=()=>{cleanup();reject(new Error('Не удалось подключиться к Jamendo'))};
+  script.src=url.toString();document.head.appendChild(script);
+ });
+}
+function renderJamendoResults(tracks){
+ const root=$('jamendoResults');root.innerHTML='';
+ if(!tracks.length){root.innerHTML='<div class="empty">Jamendo ничего не нашёл. Попробуй другое название.</div>';return}
+ tracks.forEach(track=>{
+  const row=document.createElement('article');row.className='jamendo-result';
+  const image=document.createElement('img');image.src=track.image||track.album_image||'';image.alt='Обложка';image.loading='lazy';
+  const info=document.createElement('div');info.className='jamendo-meta';
+  const title=document.createElement('strong');title.textContent=track.name||'Без названия';
+  const artist=document.createElement('small');artist.textContent=(track.artist_name||'Неизвестный исполнитель')+' · '+formatDuration(track.duration);
+  const license=document.createElement('small');license.textContent=track.license_ccurl?'Лицензия: Creative Commons':'Лицензия указана на странице трека';
+  info.append(title,artist,license);
+  const actions=document.createElement('div');actions.className='jamendo-actions';
+  const play=document.createElement('button');play.textContent='▶ Слушать';play.onclick=()=>playJamendo(track);
+  const open=document.createElement('button');open.className='secondary';open.textContent='Открыть ↗';open.onclick=()=>window.open(track.shareurl||track.shorturl,'_blank','noopener');
+  actions.append(play,open);row.append(image,info,actions);root.append(row);
+ });
+}
+function formatDuration(value){
+ const seconds=Number(value)||0;return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+}
+async function searchJamendo(){
+ const query=$('search').value.trim();
+ if(!query){notify('Сначала введи название песни или исполнителя');return}
+ const clientId=localStorage.getItem('nexusJamendoClientId');
+ if(!clientId){notify('Добавь Jamendo Client ID в разделе «Данные»');switchTab('settings');$('jamendoClientId').focus();return}
+ const request=++jamendoSearchRequest;
+ $('jamendoStatus').textContent='Ищем…';
+ $('jamendoResults').innerHTML='<div class="empty">Ищем в каталоге Jamendo…</div>';
+ try{
+  const data=await jamendoJsonp({client_id:clientId,search:query,limit:20,type:'single albumtrack',audioformat:'mp32',imagesize:100,include:'licenses'});
+  if(request!==jamendoSearchRequest)return;
+  if(!data||!data.headers||data.headers.status!=='success')throw new Error(data?.headers?.error_message||'Ошибка ответа Jamendo');
+  const tracks=(data.results||[]).filter(t=>t.audio);
+  renderJamendoResults(tracks);
+  $('jamendoStatus').textContent=tracks.length+' результатов';
+ }catch(error){
+  if(request!==jamendoSearchRequest)return;
+  $('jamendoStatus').textContent='Ошибка поиска';
+  $('jamendoResults').innerHTML='<div class="empty"></div>';
+  $('jamendoResults').firstChild.textContent=error.message||'Не удалось выполнить поиск';
+  notify('Проблема с Jamendo API. Проверь Client ID и попробуй ещё раз.');
+ }
+}
+function playJamendo(track){
+ if(!track.audio){notify('Для этого трека нет доступного потока');return}
+ ++playbackRequest;currentUrl=null;
+ $('player').innerHTML='';
+ const audio=document.createElement('audio');audio.id='jamendoAudio';audio.controls=true;audio.preload='metadata';audio.src=track.audio;
+ audio.addEventListener('error',()=>{$('playerStatus').textContent='Поток недоступен';notify('Jamendo не смог воспроизвести этот поток')});
+ $('player').append(audio);
+ $('playingTitle').textContent=track.name||'Трек Jamendo';
+ $('playingSub').textContent=(track.artist_name||'Jamendo')+' · лицензия и условия на странице трека';
+ $('playerStatus').textContent='Jamendo · готово к воспроизведению';
+ audio.play().catch(()=>{$('playerStatus').textContent='Нажми ▶ в плеере'});
+ $('playerbox')?.scrollIntoView?.({behavior:'smooth',block:'center'});
+}
+
 // Единый формат результатов для подключаемых каталогов в следующих этапах.
 const sourceRegistry=[
  {id:'local',name:'Моя библиотека',kind:'local',status:'ready'},
@@ -188,8 +289,11 @@ function exportData(){const data={app:'NEXUS SOUND',version:4,exportedAt:new Dat
 function importData(file){const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d||!Array.isArray(d.favorites)||!Array.isArray(d.playlists))throw Error();favorites=d.favorites.filter(validUrl);playlists=d.playlists.filter(p=>p&&Array.isArray(p.tracks)).map(p=>({...p,tracks:p.tracks.filter(validUrl)}));recent=Array.isArray(d.recent)?d.recent.filter(validUrl):[];meta=d.meta&&typeof d.meta==='object'?d.meta:{};queue=Array.isArray(d.queue)?d.queue.filter(validUrl):[];selectedPlaylist=null;renderAll();notify('Библиотека успешно импортирована')}catch(e){notify('Не удалось прочитать этот файл резервной копии')}};reader.readAsText(file)}
 function switchTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));['favorites','playlists','recent','queue','settings'].forEach(x=>$(x+'Section').classList.toggle('hidden',x!==name))}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
-$('search').addEventListener('input',renderSearch);$('search').addEventListener('keydown',e=>{if(e.key==='Enter')renderSearch();if(e.key==='Escape'){$('search').value='';renderSearch()}});
-$('clearSearch').onclick=()=>{$('search').value='';renderSearch();$('search').focus()};$('soundcloudSearch').onclick=searchSoundCloud;
+$('saveJamendoKey').onclick=saveJamendoClientId;
+loadJamendoClientId();
+
+$('search').addEventListener('input',renderSearch);$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){renderSearch();searchJamendo()}if(e.key==='Escape'){$('search').value='';renderSearch()}});
+$('clearSearch').onclick=()=>{$('search').value='';renderSearch();$('search').focus()};$('soundcloudSearch').onclick=searchSoundCloud;$('jamendoSearchButton')?.addEventListener('click',searchJamendo);
 $('createPlaylist').onclick=createPlaylist;$('playlistName').addEventListener('keydown',e=>{if(e.key==='Enter')createPlaylist()});
 $('addTrack').onclick=()=>addTrack(false);$('addToQueueDirect').onclick=()=>addTrack(true);$('trackUrl').addEventListener('keydown',e=>{if(e.key==='Enter')addTrack(false)});
 $('clearRecent').onclick=()=>{if(confirm('Очистить историю прослушиваний?')){recent=[];renderAll()}};
