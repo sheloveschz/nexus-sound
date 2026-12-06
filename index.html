@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <meta name="description" content="NEXUS SOUND — твоя музыкальная библиотека.">
-<meta name="application-name" content="NEXUS SOUND 5.3.0"><title>NEXUS SOUND 5.3.0 — Music Space</title>
+<meta name="application-name" content="NEXUS SOUND 6.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>NEXUS SOUND 6.0 — Music Space</title>
 <style>
 :root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--line:#292929;--muted:#929292;--orange:#ff5500;--orange2:#ff7a36;--text:#fff;--green:#68d391}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -123,10 +123,27 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
  .playlist-actions button{flex:1}
  .footer{padding-bottom:20px}
 }
+
+/* NEXUS SOUND 6.0 */
+body.light-theme{--bg:#f4f4f5;--panel:#fff;--line:#ddd;--muted:#666;--text:#171717;background:var(--bg);color:var(--text)}
+body.light-theme header,body.light-theme .tabs{background:#fffffff0;border-color:#ddd}
+body.light-theme .panel,body.light-theme .stat,body.light-theme .track,body.light-theme .playlist-card,body.light-theme .source-card{background:#fff;border-color:#ddd}
+body.light-theme input{background:#f6f6f6;color:#171717;border-color:#ddd}
+body.light-theme .tab{background:#eee;color:#555;border-color:#ddd}body.light-theme .tab.active{background:var(--orange);color:white}
+.np-layout{display:grid;grid-template-columns:minmax(170px,280px) 1fr;gap:22px;align-items:center;margin:10px 0 18px}
+.np-art{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;background:linear-gradient(135deg,#ff762f,#371308);box-shadow:0 16px 42px #0007}
+.np-meta{min-width:0}.np-meta strong{font-size:clamp(20px,4vw,30px);display:block;overflow-wrap:anywhere}.np-meta small{display:block;color:var(--muted);margin-top:7px}
+.np-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}
+.np-controls button{min-width:43px;min-height:43px;border-radius:50%;padding:8px}.np-controls #npPlay{width:56px;height:56px;font-size:20px}
+.np-progress input{padding:0;accent-color:var(--orange)}.np-times{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.np-volume{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px}.np-volume input{padding:0;accent-color:var(--orange)}
+.recommend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.recommend-card{background:#151515;border:1px solid var(--line);border-radius:13px;padding:12px;min-width:0}.recommend-card strong{display:block;font-size:12px;overflow-wrap:anywhere}.recommend-card small{display:block;color:var(--muted);margin:5px 0 10px;font-size:10px}
+@media(max-width:600px){.np-layout{grid-template-columns:1fr;gap:13px}.np-art{width:min(70vw,260px);margin:auto}.np-meta{text-align:center}.recommend-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header><div class="logo">NEXUS <span>SOUND</span><span class="version">5.3.0</span></div><div style="color:var(--orange);font-weight:900;letter-spacing:2px">N</div></header>
+<header><div class="logo">NEXUS <span>SOUND</span><span class="version">5.3.0</span></div><div style="display:flex;align-items:center;gap:8px"><button class="ghost" id="themeToggle" aria-label="Сменить тему">☼</button><div style="color:var(--orange);font-weight:900;letter-spacing:2px">N</div></div></header>
 <main>
 <section class="hero"><div><div class="eyebrow">Your personal music space</div><h1>Твоя музыка.<br>Твои правила.</h1><p class="muted">Собирай любимые треки, создавай плейлисты и слушай в одном месте.</p></div><button class="ghost" id="exportBtn">Экспорт библиотеки ↗</button></section>
 <div class="stats">
@@ -146,7 +163,7 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 <div class="source-card"><strong><span class="source-dot ready"></span>Jamendo</strong><small>Каталог и воспроизведение разрешённых потоков</small></div>
 <div class="source-card"><strong><span class="source-dot planned"></span>Internet Archive</strong><small>Поиск публичных аудиоматериалов — следующий этап</small></div>
 </div>
-<p class="small-note">Доступность воспроизведения зависит от лицензии и ограничений конкретного источника.</p>
+<p class="small-note">Доступность воспроизведения зависит от лицензии и ограничений конкретного источника.</p><div class="section"><div class="panel-head"><h3>Твоя подборка</h3><span class="muted">Из твоей библиотеки</span></div><div id="recommendations" class="recommend-grid"><div class="empty">Добавь треки в библиотеку — здесь появятся рекомендации</div></div></div>
 <div id="searchResultsSection" class="hidden"><div class="panel"><div class="panel-head"><h3>Результаты</h3><span class="muted" id="resultCount"></span></div><div id="searchResults"></div></div></div>
 <div class="panel" id="youtubePanel">
  <div class="panel-head"><h3>YouTube · музыкальный каталог</h3><span class="muted" id="youtubeStatus">Ожидание поиска</span></div>
@@ -205,14 +222,14 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 </section>
 <section class="section hidden" id="playerSection">
 <div class="panel-head"><h2>Сейчас играет</h2><span class="muted" id="playerStatus">Ожидание</span></div>
-<div class="playerbox" id="playerbox"><div class="eyebrow">NEXUS PLAYER</div><div class="now-title" id="playingTitle">Выбери трек для воспроизведения</div><div class="now-sub" id="playingSub">Выбери трек — здесь появится его обложка</div><div id="player"></div><div class="playlist-actions"><button class="secondary" id="playPrevious">◀ Предыдущий</button><button id="playNext">Следующий ▶</button><button class="ghost" id="stopPlayer">Остановить</button></div></div>
+<div class="playerbox" id="playerbox"><div class="eyebrow">NEXUS PLAYER · 6.0</div><div class="np-layout"><img class="np-art" id="nowArtwork" src="icon.svg" alt="Обложка трека"><div class="np-meta"><strong id="npTitle">Выбери трек</strong><small id="npArtist">Твоя музыка — в одном месте</small><div class="np-progress"><input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="Позиция трека" style="width:100%;margin-top:18px"><div class="np-times"><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div></div><div class="np-controls"><button class="secondary" id="shuffleBtn" title="Перемешать">🔀</button><button class="secondary" id="npPrevious" title="Предыдущий">⏮</button><button id="npPlay" title="Play/Pause">▶</button><button class="secondary" id="npNext" title="Следующий">⏭</button><button class="secondary" id="repeatBtn" title="Повтор выключен">↻</button></div><label class="np-volume">ГРОМКОСТЬ <input id="volumeBar" type="range" min="0" max="100" value="80"></label><div style="display:flex;gap:7px;margin-top:12px;flex-wrap:wrap"><button class="secondary" id="npFavorite">♡ В избранное</button><button class="ghost" id="npQueue">＋ В очередь</button></div></div></div><div class="now-title" id="playingTitle">Выбери трек для воспроизведения</div><div class="now-sub" id="playingSub">Выбери трек — здесь появится его обложка</div><div id="player"></div><div class="playlist-actions"><button class="secondary" id="playPrevious">◀ Предыдущий</button><button id="playNext">Следующий ▶</button><button class="ghost" id="stopPlayer">Остановить</button></div></div>
 </section>
 </main>
 <div class="mini-player" id="miniPlayer">
  <div class="mini-art">♫</div><div class="mini-info"><strong id="miniTitle">Ничего не играет</strong><small id="miniSubtitle">Выбери трек в поиске</small></div>
  <button class="mini-open" id="miniOpen" aria-label="Открыть плеер">⌃</button>
 </div>
-<div class="footer">NEXUS SOUND 5.2.0 · ONE SEARCH. MANY SOURCES.</div><div id="toast" class="toast"></div>
+<div class="footer">NEXUS SOUND 6.0 · ONE SEARCH. MANY SOURCES.</div><div id="toast" class="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
 function read(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch(e){return fallback}}
@@ -544,6 +561,36 @@ $('sortFavorites').onclick=()=>{sortNewest=!sortNewest;$('sortFavorites').textCo
 $('exportBtn').onclick=exportData;$('exportBtn2').onclick=exportData;$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''};
 $('playNext').title='Запустить первый трек очереди';$('exportBtn').title='Сохранить библиотеку в JSON';
 renderAll();
+
+/* NEXUS SOUND 6.0 enhancements */
+let nsProvider='none',nsAudio=null,nsWidget=null,nsRepeat=0,nsShuffle=false,nsTimer=null,nsDuration=0,nsCurrent=0;
+const nsOriginalYoutube=playYoutube,nsOriginalJamendo=playJamendo,nsOriginalSoundCloud=playTrack;
+function nsTime(n){n=Math.max(0,Math.floor(Number(n)||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function nsNow(title,artist,art,provider){$('npTitle').textContent=title||'Без названия';$('npArtist').textContent=artist||provider;$('nowArtwork').src=art||'icon.svg';$('playerSection').classList.remove('hidden');$('playingTitle').textContent=title||'Без названия';$('playingSub').textContent=artist||provider;updateMiniPlayer(title||'Без названия',artist||provider);nsProvider=provider}
+function nsProgress(pos,dur){nsCurrent=Math.max(0,Number(pos)||0);nsDuration=Math.max(0,Number(dur)||0);$('currentTime').textContent=nsTime(nsCurrent);$('totalTime').textContent=nsTime(nsDuration);$('seekBar').value=nsDuration?Math.round(nsCurrent/nsDuration*1000):0}
+function nsTimerStart(){clearInterval(nsTimer);nsTimer=setInterval(()=>{try{if(nsProvider==='YouTube'&&nexusYTPlayer)nsProgress(nexusYTPlayer.getCurrentTime(),nexusYTPlayer.getDuration());if(nsProvider==='Jamendo'&&nsAudio)nsProgress(nsAudio.currentTime,nsAudio.duration)}catch(e){}},500)}
+function nsNext(){if(!queue.length){if(nsRepeat===1&&currentUrl)playTrack(currentUrl);else notify('Очередь закончилась');return}const url=nsShuffle?queue[Math.floor(Math.random()*queue.length)]:queue[0];playTrack(url)}
+playYoutube=function(id,title,channel){nsNow(title,channel||'YouTube','https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg','YouTube');nsOriginalYoutube(id,title,channel)};
+playJamendo=function(track){nsNow(track.name,track.artist_name,track.image||track.album_image,'Jamendo');nsOriginalJamendo(track);setTimeout(()=>{nsAudio=$('jamendoAudio');if(nsAudio){nsAudio.addEventListener('loadedmetadata',()=>nsProgress(0,nsAudio.duration));nsAudio.addEventListener('timeupdate',()=>nsProgress(nsAudio.currentTime,nsAudio.duration));nsAudio.addEventListener('play',()=>{$('npPlay').textContent='Ⅱ'});nsAudio.addEventListener('pause',()=>{$('npPlay').textContent='▶'});nsAudio.addEventListener('ended',nsNext);nsTimerStart()}},0)};
+playTrack=function(url){nsNow(titleOf(url),'SoundCloud','icon.svg','SoundCloud');nsOriginalSoundCloud(url);setTimeout(()=>{const frame=$('player').querySelector('iframe');if(frame&&window.SC?.Widget){nsWidget=SC.Widget(frame);nsWidget.bind(SC.Widget.Events.PLAY,()=>$('npPlay').textContent='Ⅱ');nsWidget.bind(SC.Widget.Events.PAUSE,()=>$('npPlay').textContent='▶');nsWidget.bind(SC.Widget.Events.FINISH,nsNext);nsWidget.bind(SC.Widget.Events.PLAY_PROGRESS,e=>nsProgress(e.currentPosition/1000,e.duration/1000));nsWidget.getCurrentSound(x=>{if(x?.artwork_url)$('nowArtwork').src=x.artwork_url.replace('-large','-t500x500');if(x?.title)nsNow(x.title,x.user?.username||'SoundCloud',$('nowArtwork').src,'SoundCloud')})}},1000)};
+function nsToggle(){try{if(nsProvider==='YouTube'&&nexusYTPlayer){if(nexusYTPlayer.getPlayerState()===1)nexusYTPlayer.pauseVideo();else nexusYTPlayer.playVideo()}else if(nsProvider==='Jamendo'&&nsAudio){if(nsAudio.paused)nsAudio.play();else nsAudio.pause()}else if(nsProvider==='SoundCloud'&&nsWidget)nsWidget.isPaused(p=>p?nsWidget.play():nsWidget.pause());else notify('Сначала выбери трек')}catch(e){notify('Плеер ещё загружается')}}
+$('npPlay').onclick=nsToggle;
+$('npNext').onclick=nsNext;
+$('npPrevious').onclick=()=>recent.length>1?playTrack(recent[1]):notify('Предыдущих треков пока нет');
+$('seekBar').oninput=()=>{const p=Number($('seekBar').value)/1000;if(nsProvider==='YouTube'&&nexusYTPlayer&&nsDuration)nexusYTPlayer.seekTo(p*nsDuration,true);else if(nsProvider==='Jamendo'&&nsAudio&&nsDuration)nsAudio.currentTime=p*nsDuration;else if(nsProvider==='SoundCloud'&&nsWidget&&nsDuration)nsWidget.seekTo(p*nsDuration*1000)};
+$('volumeBar').oninput=()=>{const v=Number($('volumeBar').value);if(nsProvider==='YouTube'&&nexusYTPlayer)nexusYTPlayer.setVolume(v);if(nsProvider==='Jamendo'&&nsAudio)nsAudio.volume=v/100;if(nsProvider==='SoundCloud'&&nsWidget)nsWidget.setVolume(v)};
+$('shuffleBtn').onclick=()=>{nsShuffle=!nsShuffle;$('shuffleBtn').style.background=nsShuffle?'var(--orange)':'#292929';notify(nsShuffle?'Перемешивание включено':'Перемешивание выключено')};
+$('repeatBtn').onclick=()=>{nsRepeat=(nsRepeat+1)%2;$('repeatBtn').textContent=nsRepeat?'↻¹':'↻';$('repeatBtn').title=nsRepeat?'Повтор текущего трека':'Повтор выключен';notify($('repeatBtn').title)};
+$('npFavorite').onclick=()=>currentUrl?toggleFavorite(currentUrl):notify('Добавление доступно для SoundCloud-ссылок');
+$('npQueue').onclick=()=>currentUrl?enqueue(currentUrl):notify('Локальная очередь сейчас поддерживает SoundCloud-ссылки');
+$('themeToggle').onclick=()=>{document.body.classList.toggle('light-theme');const v=document.body.classList.contains('light-theme')?'light':'dark';localStorage.setItem('nexusTheme',v);$('themeToggle').textContent=v==='light'?'☾':'☼'};
+if(localStorage.getItem('nexusTheme')==='light'){document.body.classList.add('light-theme');$('themeToggle').textContent='☾'}
+function nsRecommendations(){const root=$('recommendations');if(!root)return;root.innerHTML='';const items=[...new Set([...favorites,...recent,...queue])].filter(validUrl).slice(0,6);if(!items.length){root.innerHTML='<div class="empty">Добавь треки в избранное или историю — здесь появится твоя подборка</div>';return}items.forEach(url=>{const c=document.createElement('article');c.className='recommend-card';const t=document.createElement('strong');t.textContent=titleOf(url);const a=document.createElement('small');a.textContent=meta[url]?.artist||'Из твоей библиотеки';const b=document.createElement('button');b.textContent='▶ Слушать';b.onclick=()=>playTrack(url);c.append(t,a,b);root.append(c)})}
+const nsRenderAll=renderAll;renderAll=function(){nsRenderAll();nsRecommendations()};
+const nsStop=$('stopPlayer').onclick;$('stopPlayer').onclick=()=>{clearInterval(nsTimer);nsProvider='none';nsAudio=null;nsWidget=null;nsStop();$('npPlay').textContent='▶';nsProgress(0,0)};
+const scScript=document.createElement('script');scScript.src='https://w.soundcloud.com/player/api.js';document.head.appendChild(scScript);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
 </script>
 </body>
 </html>
