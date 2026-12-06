@@ -140,6 +140,30 @@ body.light-theme .tab{background:#eee;color:#555;border-color:#ddd}body.light-th
 .recommend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .recommend-card{background:#151515;border:1px solid var(--line);border-radius:13px;padding:12px;min-width:0}.recommend-card strong{display:block;font-size:12px;overflow-wrap:anywhere}.recommend-card small{display:block;color:var(--muted);margin:5px 0 10px;font-size:10px}
 @media(max-width:600px){.np-layout{grid-template-columns:1fr;gap:13px}.np-art{width:min(70vw,260px);margin:auto}.np-meta{text-align:center}.recommend-grid{grid-template-columns:1fr 1fr}}
+
+/* NEXUS SOUND 6.1 — streaming-style navigation */
+@media(min-width:701px){
+ body{padding-bottom:112px}
+ header{left:208px;width:calc(100% - 208px);padding-left:34px;padding-right:34px}
+ main{margin-left:208px;max-width:1220px;padding:32px clamp(24px,4vw,58px)}
+ .tabs{position:fixed;left:0;top:0;bottom:0;width:208px;z-index:26;display:flex;flex-direction:column;justify-content:flex-start;gap:7px;margin:0;padding:92px 14px 24px;background:#101010f5;border-right:1px solid #ffffff16;overflow-y:auto;backdrop-filter:blur(18px)}
+ .tabs:before{content:"NEXUS SOUND";position:absolute;top:30px;left:22px;color:#fff;font-size:17px;font-weight:950;letter-spacing:1.3px}
+ .tabs .tab{width:100%;min-height:48px;display:flex;flex-direction:row;justify-content:flex-start;gap:13px;padding:11px 14px;border:0;border-radius:11px;background:transparent;color:#aaa;font-size:13px;text-align:left}
+ .tabs .tab span{width:23px;font-size:19px;text-align:center}
+ .tabs .tab small{font-size:13px;font-weight:700}
+ .tabs .tab.active{background:#ff55001c;color:#ff7938;box-shadow:inset 3px 0 #ff5500}
+ .mini-player{left:calc(208px + (100vw - 208px)/2);bottom:18px;transform:translateX(-50%);width:min(720px,calc(100% - 250px))}
+}
+.mini-toggle{width:39px;height:39px;min-width:39px;padding:0;border-radius:50%;background:#fff;color:#111;font-size:14px;display:grid;place-items:center}
+.mini-open{flex-shrink:0}
+@media(max-width:700px){
+ .mini-player{gap:8px}
+ .mini-toggle{width:36px;height:36px;min-width:36px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .tabs .tab,.mini-player{transition:background .2s,border-color .2s,box-shadow .2s}
+}
+
 </style>
 </head>
 <body>
@@ -227,7 +251,8 @@ body.light-theme .tab{background:#eee;color:#555;border-color:#ddd}body.light-th
 </main>
 <div class="mini-player" id="miniPlayer">
  <div class="mini-art">♫</div><div class="mini-info"><strong id="miniTitle">Ничего не играет</strong><small id="miniSubtitle">Выбери трек в поиске</small></div>
- <button class="mini-open" id="miniOpen" aria-label="Открыть плеер">⌃</button>
+ <button class="mini-toggle" id="miniToggle" aria-label="Воспроизвести или поставить на паузу" title="Play / Pause">▶</button>
+ <button class="mini-open" id="miniOpen" aria-label="Открыть плеер" title="Открыть плеер">⌃</button>
 </div>
 <div class="footer">NEXUS SOUND 6.0 · ONE SEARCH. MANY SOURCES.</div><div id="toast" class="toast"></div>
 <script>
@@ -536,6 +561,7 @@ function switchTab(name){
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 $('miniOpen').onclick=()=>{$('playerSection').classList.remove('hidden');$('playerbox').scrollIntoView({behavior:'smooth',block:'center'});};
+$('miniToggle').onclick=nsToggle;
 function updateMiniPlayer(title,subtitle){
  $('miniTitle').textContent=title||'Ничего не играет';
  $('miniSubtitle').textContent=subtitle||'Выбери трек в поиске';
