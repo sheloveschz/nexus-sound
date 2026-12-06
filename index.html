@@ -87,7 +87,7 @@ const $=id=>document.getElementById(id);
 function read(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch(e){return fallback}}
 function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){notify('Не удалось сохранить данные браузера')}}
 function notify(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove('show'),2400)}
-function validUrl(value){try{const u=new URL(value);return ['soundcloud.com','www.soundcloud.com','m.soundcloud.com'].includes(u.hostname)&&u.protocol==='https:'&&u.pathname.split('/').filter(Boolean).length>=2}catch(e){return false}}
+function validUrl(value){try{const u=new URL(value.trim());if(u.protocol!=='https:')return false;const host=u.hostname.toLowerCase();const parts=u.pathname.split('/').filter(Boolean);if(host==='on.soundcloud.com')return parts.length>=1;if(['soundcloud.com','www.soundcloud.com','m.soundcloud.com'].includes(host))return parts.length>=2;return false}catch(e){return false}}
 let favorites=read('nexusFavorites',[]),playlists=read('nexusPlaylists',[]),recent=read('nexusRecent',[]),meta=read('nexusTrackMeta',{}),queue=read('nexusQueue',[]),selectedPlaylist=null,currentUrl=null,historyIndex=-1,sortNewest=true;
 if(!Array.isArray(favorites))favorites=[];if(!Array.isArray(playlists))playlists=[];if(!Array.isArray(recent))recent=[];if(!Array.isArray(queue))queue=[];
 playlists=playlists.filter(p=>p&&typeof p==='object'&&Array.isArray(p.tracks)).map(p=>({...p,id:p.id??Date.now()+Math.random(),name:String(p.name||'Мой плейлист')}));
