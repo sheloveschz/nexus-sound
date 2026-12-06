@@ -203,7 +203,7 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 <p class="small-note">При воспроизведении используется официальный встроенный плеер SoundCloud. Доступность трека и рекламы определяется SoundCloud.</p>
 </div>
 </section>
-<section class="section">
+<section class="section hidden" id="playerSection">
 <div class="panel-head"><h2>Сейчас играет</h2><span class="muted" id="playerStatus">Ожидание</span></div>
 <div class="playerbox" id="playerbox"><div class="eyebrow">NEXUS PLAYER</div><div class="now-title" id="playingTitle">Выбери трек для воспроизведения</div><div class="now-sub" id="playingSub">Выбери трек — здесь появится его обложка</div><div id="player"></div><div class="playlist-actions"><button class="secondary" id="playPrevious">◀ Предыдущий</button><button id="playNext">Следующий ▶</button><button class="ghost" id="stopPlayer">Остановить</button></div></div>
 </section>
@@ -316,6 +316,7 @@ function createNexusYTPlayer(videoId,title,channel){
  $('nexusYTPause').onclick=()=>nexusYTPlayer?.pauseVideo();
 }
 function playYoutube(videoId,title,channel){
+ $('playerSection').classList.remove('hidden');
  ++playbackRequest;currentUrl=null;
  $('playingTitle').textContent=title;
  updateMiniPlayer(title,(channel?channel+' · ':'')+'YouTube');
@@ -454,6 +455,7 @@ function normalizeSearchResult(item,source){
 }
 let playbackRequest=0;
 async function playTrack(url){
+ $('playerSection').classList.remove('hidden');
  if(!validUrl(url)){notify('Некорректная ссылка SoundCloud');return}
  const request=++playbackRequest;
  currentUrl=url;
@@ -516,7 +518,7 @@ function switchTab(name){
  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
-$('miniOpen').onclick=()=>{$('playerbox').scrollIntoView({behavior:'smooth',block:'center'});};
+$('miniOpen').onclick=()=>{$('playerSection').classList.remove('hidden');$('playerbox').scrollIntoView({behavior:'smooth',block:'center'});};
 function updateMiniPlayer(title,subtitle){
  $('miniTitle').textContent=title||'Ничего не играет';
  $('miniSubtitle').textContent=subtitle||'Выбери трек в поиске';
