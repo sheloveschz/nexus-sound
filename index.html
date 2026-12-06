@@ -164,6 +164,64 @@ body.light-theme .tab{background:#eee;color:#555;border-color:#ddd}body.light-th
  .tabs .tab,.mini-player{transition:background .2s,border-color .2s,box-shadow .2s}
 }
 
+
+/* NEXUS SOUND 6.2 — immersive full-screen player */
+#playerSection.player-expanded{
+ position:fixed!important;inset:0!important;z-index:60!important;display:block!important;
+ margin:0!important;padding:clamp(18px,4vw,48px)!important;
+ width:100vw;height:100dvh;overflow-y:auto;overscroll-behavior:contain;
+ background:radial-gradient(ellipse at 50% 12%,#48200f 0,transparent 48%),#090909;
+}
+#playerSection.player-expanded>.panel-head{
+ max-width:1080px;margin:0 auto 22px;align-items:center;
+}
+#playerSection.player-expanded>.panel-head h2{font-size:clamp(22px,3vw,30px);margin:0 0 5px}
+#playerSection.player-expanded>.panel-head .eyebrow{margin-bottom:6px}
+#playerSection.player-expanded>#playerbox{
+ max-width:1080px;margin:0 auto;padding:clamp(16px,4vw,38px);
+ border-radius:24px;background:linear-gradient(145deg,#1d1d1d,#101010);
+ border-color:#ffffff20;box-shadow:0 28px 90px #0009;
+}
+#playerSection.player-expanded .np-layout{
+ grid-template-columns:minmax(220px, min(38vw,390px)) minmax(0,1fr);
+ gap:clamp(22px,5vw,58px);margin:12px 0 28px;
+}
+#playerSection.player-expanded .np-art{
+ width:100%;max-width:390px;border-radius:20px;aspect-ratio:1;
+}
+#playerSection.player-expanded .np-meta strong{font-size:clamp(25px,4vw,42px);line-height:1.12}
+#playerSection.player-expanded .np-meta small{font-size:14px}
+#playerSection.player-expanded .np-controls{justify-content:flex-start;gap:14px;margin:25px 0}
+#playerSection.player-expanded .np-controls button{width:52px;height:52px;font-size:17px}
+#playerSection.player-expanded .np-controls #npPlay{width:68px;height:68px;font-size:25px}
+#playerSection.player-expanded .np-progress input{margin-top:24px!important;height:7px}
+#playerSection.player-expanded .np-times{font-size:12px;margin-top:8px}
+#playerSection.player-expanded .np-volume{max-width:360px;font-size:12px}
+#playerSection.player-expanded .np-volume input{flex:1}
+#playerSection.player-expanded .now-title,
+#playerSection.player-expanded .now-sub,
+#playerSection.player-expanded .playlist-actions{max-width:760px;margin-left:auto;margin-right:auto}
+#playerSection.player-expanded #player{max-width:850px;margin:20px auto}
+#playerSection.player-expanded #player iframe{max-height: min(45vh,420px)}
+#playerSection.player-expanded .playlist-actions{justify-content:center;margin-top:20px}
+#closeFullPlayer{width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;font-size:18px}
+@media(max-width:700px){
+ #playerSection.player-expanded{padding:16px 14px calc(22px + env(safe-area-inset-bottom))!important}
+ #playerSection.player-expanded>.panel-head{margin-bottom:15px}
+ #playerSection.player-expanded>#playerbox{padding:16px 13px;border-radius:20px}
+ #playerSection.player-expanded .np-layout{grid-template-columns:1fr;gap:18px;margin:4px 0 20px}
+ #playerSection.player-expanded .np-art{width:min(76vw,340px);max-width:340px;margin:0 auto;border-radius:18px}
+ #playerSection.player-expanded .np-meta{text-align:center}
+ #playerSection.player-expanded .np-meta strong{font-size:clamp(22px,6vw,30px)}
+ #playerSection.player-expanded .np-controls{justify-content:center;gap:8px;margin:20px 0}
+ #playerSection.player-expanded .np-controls button{width:44px;height:44px;min-width:44px}
+ #playerSection.player-expanded .np-controls #npPlay{width:58px;height:58px;min-width:58px}
+ #playerSection.player-expanded .np-volume{margin:0 auto;text-align:left}
+ #playerSection.player-expanded .now-title{text-align:center}
+ #playerSection.player-expanded .now-sub{text-align:center}
+ #playerSection.player-expanded .playlist-actions button{flex:1}
+}
+
 </style>
 </head>
 <body>
@@ -245,7 +303,7 @@ body.light-theme .tab{background:#eee;color:#555;border-color:#ddd}body.light-th
 </div>
 </section>
 <section class="section hidden" id="playerSection">
-<div class="panel-head"><h2>Сейчас играет</h2><span class="muted" id="playerStatus">Ожидание</span></div>
+<div class="panel-head"><div><div class="eyebrow">NEXUS SOUND · NOW PLAYING</div><h2>Сейчас играет</h2><span class="muted" id="playerStatus">Ожидание</span></div><button class="ghost" id="closeFullPlayer" aria-label="Закрыть плеер">✕</button></div>
 <div class="playerbox" id="playerbox"><div class="eyebrow">NEXUS PLAYER · 6.0</div><div class="np-layout"><img class="np-art" id="nowArtwork" src="icon.svg" alt="Обложка трека"><div class="np-meta"><strong id="npTitle">Выбери трек</strong><small id="npArtist">Твоя музыка — в одном месте</small><div class="np-progress"><input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="Позиция трека" style="width:100%;margin-top:18px"><div class="np-times"><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div></div><div class="np-controls"><button class="secondary" id="shuffleBtn" title="Перемешать">🔀</button><button class="secondary" id="npPrevious" title="Предыдущий">⏮</button><button id="npPlay" title="Play/Pause">▶</button><button class="secondary" id="npNext" title="Следующий">⏭</button><button class="secondary" id="repeatBtn" title="Повтор выключен">↻</button></div><label class="np-volume">ГРОМКОСТЬ <input id="volumeBar" type="range" min="0" max="100" value="80"></label><div style="display:flex;gap:7px;margin-top:12px;flex-wrap:wrap"><button class="secondary" id="npFavorite">♡ В избранное</button><button class="ghost" id="npQueue">＋ В очередь</button></div></div></div><div class="now-title" id="playingTitle">Выбери трек для воспроизведения</div><div class="now-sub" id="playingSub">Выбери трек — здесь появится его обложка</div><div id="player"></div><div class="playlist-actions"><button class="secondary" id="playPrevious">◀ Предыдущий</button><button id="playNext">Следующий ▶</button><button class="ghost" id="stopPlayer">Остановить</button></div></div>
 </section>
 </main>
@@ -560,7 +618,9 @@ function switchTab(name){
  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
-$('miniOpen').onclick=()=>{$('playerSection').classList.remove('hidden');$('playerbox').scrollIntoView({behavior:'smooth',block:'center'});};
+$('miniOpen').onclick=()=>{$('playerSection').classList.remove('hidden');$('playerSection').classList.add('player-expanded');$('playerSection').scrollTop=0;document.body.style.overflow='hidden';};
+$('closeFullPlayer').onclick=()=>{$('playerSection').classList.remove('player-expanded');$('playerSection').classList.add('hidden');document.body.style.overflow='';};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('playerSection').classList.contains('player-expanded'))$('closeFullPlayer').click()});
 $('miniToggle').onclick=nsToggle;
 function updateMiniPlayer(title,subtitle){
  $('miniTitle').textContent=title||'Ничего не играет';
