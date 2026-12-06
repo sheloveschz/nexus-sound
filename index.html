@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <meta name="description" content="NEXUS SOUND — твоя музыкальная библиотека.">
-<meta name="application-name" content="NEXUS SOUND 5.1.1"><title>NEXUS SOUND 5.1.1 — Music Space</title>
+<meta name="application-name" content="NEXUS SOUND 5.1.2"><title>NEXUS SOUND 5.1.2 — Music Space</title>
 <style>
 :root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--line:#292929;--muted:#929292;--orange:#ff5500;--orange2:#ff7a36;--text:#fff;--green:#68d391}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,6 +27,7 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 .hidden{display:none!important}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-top:12px}.field label{display:block;color:#aaa;font-size:11px;margin:0 0 7px 3px}
 .playlist-card{background:#171717;border:1px solid #292929;padding:15px;border-radius:15px;margin-top:10px}.playlist-card p{margin-top:6px}.playlist-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}.playlist-actions button{font-size:12px;padding:9px 11px}
 .playerbox{background:linear-gradient(145deg,#1b1b1b,#101010);border:1px solid #303030;padding:16px;border-radius:18px}.now-title{font-size:15px;font-weight:800;margin-top:4px;overflow-wrap:anywhere}.now-sub{font-size:11px;color:#999;margin-top:5px}.playerbox iframe{width:100%;height:166px;border:0;border-radius:11px;margin-top:13px;background:#080808}
+.playerbox iframe.youtube-player{display:block;width:100%;height:clamp(220px,56.25vw,560px);border-radius:14px}
 .queue-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #252525;font-size:12px}.queue-row:last-child{border:0}
 .toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:#242424;border:1px solid #414141;color:white;padding:12px 17px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30;box-shadow:0 10px 35px #0009}.toast.show{opacity:1;transform:translate(-50%,0)}
 .footer{text-align:center;color:#555;font-size:11px;padding:30px 10px}
@@ -128,7 +129,7 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 <div class="playerbox" id="playerbox"><div class="eyebrow">NEXUS PLAYER</div><div class="now-title" id="playingTitle">Выбери трек для воспроизведения</div><div class="now-sub" id="playingSub">SoundCloud embedded player</div><div id="player"></div><div class="playlist-actions"><button class="secondary" id="playPrevious">◀ Предыдущий</button><button id="playNext">Следующий ▶</button><button class="ghost" id="stopPlayer">Остановить</button></div></div>
 </section>
 </main>
-<div class="footer">NEXUS SOUND 5.1.1 · ONE SEARCH. MANY SOURCES.</div><div id="toast" class="toast"></div>
+<div class="footer">NEXUS SOUND 5.1.2 · ONE SEARCH. MANY SOURCES.</div><div id="toast" class="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
 function read(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch(e){return fallback}}
@@ -209,10 +210,10 @@ function playYoutube(videoId,title,channel){
  ++playbackRequest;currentUrl=null;
  $('player').innerHTML='';
  const frame=document.createElement('iframe');
- frame.title='YouTube player';
+ frame.title='YouTube player';frame.className='youtube-player';
  frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
  frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;
- frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?playsinline=1&rel=0';
+ frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?playsinline=1&rel=0&autoplay=1';
  $('player').append(frame);
  $('playingTitle').textContent=title;
  $('playingSub').textContent=(channel?channel+' · ':'')+'YouTube · официальный встроенный плеер';
