@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <meta name="description" content="NEXUS SOUND — твоя музыкальная библиотека.">
-<title>NEXUS SOUND — Music Space</title>
+<meta name="application-name" content="NEXUS SOUND 5.0.1"><title>NEXUS SOUND 5.0.1 — Music Space</title>
 <style>
 :root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--line:#292929;--muted:#929292;--orange:#ff5500;--orange2:#ff7a36;--text:#fff;--green:#68d391}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -31,11 +31,18 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 .toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:#242424;border:1px solid #414141;color:white;padding:12px 17px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30;box-shadow:0 10px 35px #0009}.toast.show{opacity:1;transform:translate(-50%,0)}
 .footer{text-align:center;color:#555;font-size:11px;padding:30px 10px}
 .small-note{font-size:11px;color:#777;line-height:1.6;margin-top:9px}
+.source-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.source-card{background:#151515;border:1px solid #292929;border-radius:13px;padding:12px;min-width:0}
+.source-card strong{display:block;font-size:12px}.source-card small{display:block;color:#888;font-size:10px;line-height:1.45;margin-top:5px}
+.source-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#777;margin-right:6px}
+.source-dot.ready{background:#68d391;box-shadow:0 0 8px #68d39166}.source-dot.planned{background:#ffad66}
+.search-hint{display:flex;align-items:center;gap:7px;color:#999;font-size:11px;margin-top:10px}
+@media(max-width:700px){.source-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){header{padding:0 18px}main{padding:27px 17px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.searchbox{flex-wrap:wrap}.searchbox input{flex-basis:100%}.searchbox button{flex:1}.track{gap:8px;padding:9px}.cover{width:46px;height:46px}.track-actions{gap:4px}.track-actions button{padding:8px;min-width:31px}.grid2{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-<header><div class="logo">NEXUS <span>SOUND</span><span class="version">4.0</span></div><div style="color:var(--orange);font-weight:900;letter-spacing:2px">N</div></header>
+<header><div class="logo">NEXUS <span>SOUND</span><span class="version">5.0.1</span></div><div style="color:var(--orange);font-weight:900;letter-spacing:2px">N</div></header>
 <main>
 <section class="hero"><div><div class="eyebrow">Your personal music space</div><h1>Твоя музыка.<br>Твои правила.</h1><p class="muted">Собирай любимые треки, создавай плейлисты и слушай в одном месте.</p></div><button class="ghost" id="exportBtn">Экспорт библиотеки ↗</button></section>
 <div class="stats">
@@ -81,7 +88,7 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 <div class="playerbox" id="playerbox"><div class="eyebrow">NEXUS PLAYER</div><div class="now-title" id="playingTitle">Выбери трек для воспроизведения</div><div class="now-sub" id="playingSub">SoundCloud embedded player</div><div id="player"></div><div class="playlist-actions"><button class="secondary" id="playPrevious">◀ Предыдущий</button><button id="playNext">Следующий ▶</button><button class="ghost" id="stopPlayer">Остановить</button></div></div>
 </section>
 </main>
-<div class="footer">NEXUS SOUND 4.0 · YOUR MUSIC SPACE</div><div id="toast" class="toast"></div>
+<div class="footer">NEXUS SOUND 5.0.1 · ONE SEARCH. MANY SOURCES.</div><div id="toast" class="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
 function read(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch(e){return fallback}}
@@ -105,8 +112,18 @@ card.append(cover,info,actions);return card}
 function renderTracks(target,tracks,emptyText='Пока здесь пусто',options={}){target.innerHTML='';const clean=tracks.filter(validUrl);if(!clean.length){target.innerHTML='<div class="empty">'+emptyText+'</div>';return}clean.forEach(url=>target.append(makeTrack(url,options)))}
 function renderAll(){favorites=favorites.filter(validUrl);recent=recent.filter(validUrl);queue=queue.filter(validUrl);$('favCount').textContent=favorites.length;$('playlistCount').textContent=playlists.length;$('recentCount').textContent=recent.length;renderTracks($('favoritesList'),sortNewest?favorites:[...favorites].reverse(),'Добавь первый трек по ссылке',{remove:removeFavorite});renderTracks($('recentList'),recent,'Здесь появятся треки, которые ты запускал');renderTracks($('queueList'),queue,'Очередь пока пуста',{remove:removeQueue});renderPlaylists();renderSearch();persist()}
 function renderPlaylists(){const root=$('playlistsList');root.innerHTML='';if(!playlists.length)root.innerHTML='<div class="empty">Создай свой первый плейлист</div>';playlists.forEach(p=>{const c=document.createElement('div');c.className='playlist-card';const h=document.createElement('h3');h.textContent='♫ '+p.name;const desc=document.createElement('p');desc.className='muted';desc.textContent=p.tracks.length+' треков';const row=document.createElement('div');row.className='playlist-actions';const open=document.createElement('button');open.textContent=selectedPlaylist===p.id?'Открыт':'Открыть';open.onclick=()=>{selectedPlaylist=p.id;renderPlaylists()};const del=document.createElement('button');del.textContent='Удалить';del.className='danger';del.onclick=()=>{if(confirm('Удалить плейлист «'+p.name+'»?')){playlists=playlists.filter(x=>x.id!==p.id);if(selectedPlaylist===p.id)selectedPlaylist=null;renderAll()}};row.append(open,del);c.append(h,desc,row);root.append(c)});const area=$('playlistTracks');area.innerHTML='';const chosen=playlists.find(p=>p.id===selectedPlaylist);if(chosen){const h=document.createElement('h2');h.style.marginTop='25px';h.textContent=chosen.name;const list=document.createElement('div');area.append(h,list);renderTracks(list,chosen.tracks,'В этом плейлисте пока нет треков',{remove:url=>{chosen.tracks=chosen.tracks.filter(x=>x!==url);renderAll()}})}}
-function renderSearch(){const q=$('search').value.trim().toLowerCase();if(!q){$('searchResultsSection').classList.add('hidden');return}const found=uniqueTracks().filter(url=>titleOf(url).toLowerCase().includes(q)||url.toLowerCase().includes(q)||(meta[url]?.artist||'').toLowerCase().includes(q));$('searchResultsSection').classList.remove('hidden');$('resultCount').textContent=found.length+' найдено';renderTracks($('searchResults'),found,'Совпадений нет')}
+function renderSearch(){const q=$('search').value.trim().toLowerCase();if(!q){$('searchResultsSection').classList.add('hidden');return}const source=sourceRegistry[0];const found=uniqueTracks().filter(url=>titleOf(url).toLowerCase().includes(q)||url.toLowerCase().includes(q)||(meta[url]?.artist||'').toLowerCase().includes(q));const normalized=found.map(url=>normalizeSearchResult({id:url,title:titleOf(url),artist:meta[url]?.artist||'',url,playback:{type:'soundcloud-embed'}},source));$('searchResultsSection').classList.remove('hidden');$('resultCount').textContent=normalized.length+' в библиотеке';renderTracks($('searchResults'),normalized.map(item=>item.url),'В сохранённой библиотеке совпадений нет. Попробуй поиск на SoundCloud.')}
 function searchSoundCloud(){const q=$('search').value.trim();if(!q){notify('Введи название для поиска');return}location.href='https://soundcloud.com/search?q='+encodeURIComponent(q)}
+// Единый формат результатов для подключаемых каталогов в следующих этапах.
+const sourceRegistry=[
+ {id:'local',name:'Моя библиотека',kind:'local',status:'ready'},
+ {id:'soundcloud',name:'SoundCloud',kind:'official-embed',status:'ready'},
+ {id:'jamendo',name:'Jamendo',kind:'api',status:'planned'},
+ {id:'archive',name:'Internet Archive',kind:'api',status:'planned'}
+];
+function normalizeSearchResult(item,source){
+ return {id:String(item.id??item.url??''),title:String(item.title??'Без названия'),artist:String(item.artist??item.creator??''),source:source.id,sourceName:source.name,playback:item.playback??null,artwork:item.artwork??null,url:item.url??null};
+}
 let playbackRequest=0;
 async function playTrack(url){
  if(!validUrl(url)){notify('Некорректная ссылка SoundCloud');return}
