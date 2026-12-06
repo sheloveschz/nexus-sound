@@ -397,6 +397,8 @@ function switchTab(name){document.querySelectorAll('.tab').forEach(b=>b.classLis
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 $('saveJamendoKey').onclick=saveJamendoClientId;
 loadJamendoClientId();
+$('saveYoutubeKey').onclick=saveYoutubeApiKey;
+loadYoutubeApiKey();
 
 $('search').addEventListener('input',renderSearch);$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){renderSearch();searchYoutube()}if(e.key==='Escape'){$('search').value='';renderSearch()}});
 $('clearSearch').onclick=()=>{$('search').value='';renderSearch();$('search').focus()};$('soundcloudSearch').onclick=searchSoundCloud;$('youtubeSearchButton').onclick=searchYoutube;$('jamendoSearchButton')?.addEventListener('click',searchJamendo);
