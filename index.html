@@ -54,7 +54,56 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
 
 .search-hint{display:flex;align-items:center;gap:7px;color:#999;font-size:11px;margin-top:10px}
 @media(max-width:700px){.source-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){header{padding:0 18px}main{padding:27px 17px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.searchbox{flex-wrap:wrap}.searchbox input{flex-basis:100%}.searchbox button{flex:1}.track{gap:8px;padding:9px}.cover{width:46px;height:46px}.track-actions{gap:4px}.track-actions button{padding:8px;min-width:31px}.grid2{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){
+ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ header{height:58px;padding:0 16px}
+ .logo{font-size:19px}
+ main{padding:20px 14px}
+ .hero{align-items:flex-start;flex-direction:column;gap:12px}
+ .hero h1{font-size:30px;line-height:1.08}
+ .hero .muted{font-size:12px;max-width:330px}
+ #exportBtn{padding:9px 12px;font-size:11px}
+ .stats{gap:7px;margin-top:18px}
+ .stat{padding:10px 9px;border-radius:12px}
+ .stat span{font-size:8px;letter-spacing:.5px}
+ .stat strong{font-size:21px;margin-top:4px}
+ .section{margin-top:22px}
+ .section>h2{font-size:17px;margin-bottom:10px}
+ .searchbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+ .searchbox input{grid-column:1/-1;min-width:0;padding:15px 13px;font-size:16px}
+ .searchbox button{min-width:0;padding:12px 8px;font-size:12px}
+ #youtubeSearchButton{grid-column:1/-1}
+ #clearSearch{grid-column:1}
+ #soundcloudSearch{grid-column:2}
+ #jamendoSearchButton{grid-column:1/-1}
+ .search-hint{font-size:10px;line-height:1.45}
+ .source-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .source-card{padding:10px;border-radius:11px}
+ .source-card strong{font-size:11px}
+ .source-card small{font-size:9px}
+ .panel{padding:12px;border-radius:14px;margin-top:10px}
+ .panel-head{align-items:flex-start}
+ .panel-head h3{font-size:13px}
+ .youtube-result,.jamendo-result{gap:9px}
+ .youtube-result img{width:76px;height:54px}
+ .jamendo-result img{width:52px;height:52px}
+ .youtube-actions button,.jamendo-actions button{padding:9px;font-size:11px}
+ .tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#101010ed;border-top:1px solid #ffffff18;backdrop-filter:blur(18px);overflow:visible}
+ .tab{padding:10px 2px;font-size:10px;border-radius:10px;white-space:normal;line-height:1.15;min-width:0}
+ .tab.active{box-shadow:0 3px 14px #ff550033}
+ .track{gap:8px;padding:9px;border-radius:12px}
+ .cover{width:44px;height:44px;border-radius:10px;font-size:19px}
+ .track-info strong{font-size:12px}
+ .track-info small{font-size:10px}
+ .track-actions{gap:4px}
+ .track-actions button{padding:8px 9px;min-width:34px;font-size:11px}
+ .grid2{grid-template-columns:1fr}
+ .playerbox{padding:12px}
+ .now-title{font-size:14px}
+ .nexus-yt-controls button{padding:12px 8px}
+ .playlist-actions button{flex:1}
+ .footer{padding-bottom:20px}
+}
 </style>
 </head>
 <body>
@@ -89,7 +138,7 @@ h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{fon
  <div id="jamendoResults"><div class="empty">Введи запрос и нажми «Искать в Jamendo»</div></div>
 </div>
 </section>
-<nav class="tabs">
+<nav class="tabs" aria-label="Основная навигация">
 <button class="tab active" data-tab="favorites">♡ Избранное</button><button class="tab" data-tab="playlists">♫ Плейлисты</button><button class="tab" data-tab="recent">◷ Недавние</button><button class="tab" data-tab="queue">☷ Очередь</button><button class="tab" data-tab="settings">⚙ Данные</button>
 </nav>
 <section id="favoritesSection" class="section"><div class="panel-head"><h2>Избранное</h2><button class="ghost" id="sortFavorites">Сначала новые ↕</button></div><div id="favoritesList"></div></section>
