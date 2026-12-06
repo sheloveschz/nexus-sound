@@ -3,98 +3,199 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>NEXUS SOUND</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#090909;color:#fff;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:110px}
-header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #222}
+body{background:#090909;color:white;font-family:Arial,sans-serif;padding-bottom:35px}
+header{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #252525}
 .logo{font-size:23px;font-weight:900;letter-spacing:1px}
 .logo span{color:#ff5500}
-.profile{width:38px;height:38px;border-radius:50%;background:#ff5500;display:grid;place-items:center;font-weight:bold}
-main{max-width:1100px;margin:auto;padding:35px 6%}
-h1{font-size:36px;margin-bottom:10px}
-.subtitle{color:#888;margin-bottom:30px}
-.search{width:100%;padding:16px 18px;border:1px solid #292929;border-radius:13px;background:#171717;color:white;font-size:15px;outline:none}
-.search:focus{border-color:#ff5500}
-.section{margin-top:38px}
-.section h2{font-size:21px;margin-bottom:17px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card{background:#151515;padding:17px;border-radius:15px;border:1px solid #242424;min-height:135px}
-.cover{height:85px;border-radius:10px;background:linear-gradient(135deg,#ff5500,#321408);display:grid;place-items:center;font-size:30px;margin-bottom:12px}
-.card p{color:#888;font-size:13px;margin-top:5px}
-.player{position:fixed;bottom:0;left:0;width:100%;background:#151515;border-top:1px solid #333;padding:15px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.track{font-size:14px;font-weight:bold}
-.track small{display:block;color:#888;margin-top:5px;font-weight:normal}
-.play{background:#ff5500;border:0;border-radius:50%;width:43px;height:43px;color:white;font-size:18px}
-nav{display:flex;gap:20px}
-nav button{background:none;border:0;color:#999;font-size:13px;cursor:pointer}
-nav button.active{color:#ff5500}
-@media(max-width:600px){
+main{max-width:850px;margin:auto;padding:35px 6%}
+h1{font-size:34px;margin-bottom:9px}
+.sub{color:#888;margin-bottom:28px}
+.section{margin-top:32px}
+h2{font-size:20px;margin-bottom:15px}
+input{width:100%;padding:16px;background:#171717;border:1px solid #303030;border-radius:12px;color:white;font-size:15px;outline:none}
+input:focus{border-color:#ff5500}
+button{cursor:pointer;border:0;border-radius:10px;padding:14px;background:#ff5500;color:white;font-weight:bold}
+.searchrow{display:flex;gap:9px}
+.searchrow button{white-space:nowrap}
+.card{background:#151515;border:1px solid #292929;border-radius:15px;padding:17px;margin-top:12px}
+.muted{color:#888;font-size:13px;line-height:1.6}
+.player{margin-top:15px}
+iframe{width:100%;height:166px;border:0;border-radius:12px}
+.track{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.track button{padding:10px 13px}
+.track-name{font-weight:bold;overflow-wrap:anywhere}
+.track-url{margin-top:12px}
+.track-url button{width:100%;margin-top:9px}
+.empty{color:#777;padding:18px 0;font-size:14px}
+.remove{background:#292929}
+footer{text-align:center;color:#555;font-size:12px;padding:25px}
+@media(max-width:500px){
 header{padding:0 20px}
-main{padding:28px 20px}
+main{padding:27px 20px}
 h1{font-size:29px}
-.cards{grid-template-columns:repeat(2,1fr)}
-.player{padding:13px 18px}
-nav{gap:12px}
-nav button{font-size:11px}
+.searchrow{flex-direction:column}
+.searchrow button{width:100%}
 }
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">NEXUS <span>SOUND</span></div>
-<div class="profile">N</div>
+<div style="color:#ff5500;font-weight:bold">N</div>
 </header>
 
 <main>
 <h1>Твоя музыка.</h1>
-<p class="subtitle">Открой для себя новый звук.</p>
+<p class="sub">Discover your sound.</p>
 
-<input class="search" id="search" placeholder="Поиск музыки и исполнителей...">
+<section>
+<h2>Поиск SoundCloud</h2>
+<div class="searchrow">
+<input id="search" placeholder="Название трека или исполнитель...">
+<button onclick="searchMusic()">Найти</button>
+</div>
+<p class="muted" style="margin-top:10px">
+Поиск откроет настоящие результаты SoundCloud.
+</p>
+</section>
 
 <section class="section">
-<h2>Твоя библиотека</h2>
-<div class="cards">
+<h2>Воспроизведение</h2>
 <div class="card">
-<div class="cover">♫</div>
-<strong>Избранное</strong>
-<p>Твои любимые треки</p>
+<p class="muted">Вставь ссылку на публикацию SoundCloud:</p>
+<div class="track-url">
+<input id="trackUrl" placeholder="https://soundcloud.com/...">
+<button onclick="playTrack()">Загрузить трек</button>
 </div>
-<div class="card">
-<div class="cover">◉</div>
-<strong>Плейлисты</strong>
-<p>Твоя музыкальная коллекция</p>
-</div>
-<div class="card">
-<div class="cover">⌕</div>
-<strong>SoundCloud</strong>
-<p>Найди новые треки</p>
-</div>
+<div id="player" class="player"></div>
 </div>
 </section>
 
 <section class="section">
-<h2>Начни исследовать</h2>
-<p style="color:#888;line-height:1.6">
-Здесь появятся треки SoundCloud после подключения официального API.
-</p>
+<div class="track">
+<h2>Избранное</h2>
+<span id="count" class="muted">0 треков</span>
+</div>
+<div id="favorites"></div>
 </section>
 </main>
 
-<div class="player">
-<div class="track">
-NEXUS SOUND
-<small>Выбери свой первый трек</small>
-</div>
-<button class="play" aria-label="Воспроизвести">▶</button>
-</div>
+<footer>NEXUS SOUND · YOUR MUSIC SPACE</footer>
 
 <script>
-document.getElementById('search').addEventListener('input',function(){
-console.log('Поиск:',this.value);
+const input=document.getElementById('trackUrl');
+const player=document.getElementById('player');
+
+function searchMusic(){
+const q=document.getElementById('search').value.trim();
+if(!q)return;
+window.open(
+'https://soundcloud.com/search?q='+encodeURIComponent(q),
+'_blank'
+);
+}
+
+document.getElementById('search').addEventListener('keydown',e=>{
+if(e.key==='Enter')searchMusic();
 });
+
+function validUrl(url){
+try{
+const u=new URL(url);
+return (u.hostname==='soundcloud.com'||
+u.hostname==='www.soundcloud.com') &&
+u.pathname.split('/').filter(Boolean).length>=2;
+}catch(e){return false;}
+}
+
+function playTrack(url){
+url=(url||input.value).trim();
+if(!validUrl(url)){
+alert('Вставь корректную ссылку на трек SoundCloud.');
+return;
+}
+input.value=url;
+player.innerHTML='';
+const frame=document.createElement('iframe');
+frame.allow='autoplay';
+frame.title='SoundCloud player';
+frame.src='https://w.soundcloud.com/player/?url='+
+encodeURIComponent(url)+
+'&auto_play=true&visual=true&color=%23ff5500';
+player.appendChild(frame);
+}
+
+function getFavorites(){
+try{return JSON.parse(localStorage.getItem('nexusFavorites')||'[]')}
+catch(e){return []}
+}
+
+function saveFavorite(url){
+if(!validUrl(url)){
+alert('Сначала введи ссылку на трек.');
+return;
+}
+let list=getFavorites();
+if(list.includes(url)){
+alert('Этот трек уже в избранном!');
+return;
+}
+list.unshift(url);
+localStorage.setItem('nexusFavorites',JSON.stringify(list));
+renderFavorites();
+}
+
+function removeFavorite(url){
+let list=getFavorites().filter(x=>x!==url);
+localStorage.setItem('nexusFavorites',JSON.stringify(list));
+renderFavorites();
+}
+
+function renderFavorites(){
+const list=getFavorites();
+const container=document.getElementById('favorites');
+document.getElementById('count').textContent=list.length+' треков';
+container.innerHTML='';
+if(!list.length){
+container.innerHTML='<p class="empty">Пока здесь пусто. Добавь свой первый трек!</p>';
+return;
+}
+list.forEach(url=>{
+const card=document.createElement('div');
+card.className='card';
+const row=document.createElement('div');
+row.className='track';
+const name=document.createElement('div');
+name.className='track-name';
+name.textContent=url.split('/').pop();
+const play=document.createElement('button');
+play.textContent='▶';
+play.onclick=()=>playTrack(url);
+row.append(name,play);
+const remove=document.createElement('button');
+remove.textContent='Удалить';
+remove.className='remove';
+remove.style.marginTop='12px';
+remove.onclick=()=>removeFavorite(url);
+card.append(row,remove);
+container.appendChild(card);
+});
+}
+
+const addButton=document.createElement('button');
+addButton.textContent='♡ Добавить в избранное';
+addButton.style.width='100%';
+addButton.style.marginTop='10px';
+addButton.onclick=()=>saveFavorite(input.value);
+document.querySelector('.track-url').appendChild(addButton);
+
+renderFavorites();
 </script>
 </body>
 </html>
