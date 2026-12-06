@@ -1,410 +1,136 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>NEXUS SOUND</title>
+<meta name="description" content="NEXUS SOUND — твоя музыкальная библиотека.">
+<title>NEXUS SOUND — Music Space</title>
 <style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--line:#292929;--muted:#929292;--orange:#ff5500;--orange2:#ff7a36;--text:#fff;--green:#68d391}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#090909;color:#fff;font-family:Arial,sans-serif;padding-bottom:35px}
-header{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #252525}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span{color:#ff5500}
-main{max-width:950px;margin:auto;padding:30px 6%}
-h1{font-size:32px;margin-bottom:8px}
-h2{font-size:20px;margin-bottom:15px}
-.muted{color:#888;font-size:13px;line-height:1.6}
-.section{margin-top:32px}
-input{width:100%;padding:15px;background:#171717;border:1px solid #303030;border-radius:12px;color:white;font-size:15px;outline:none}
-input:focus{border-color:#ff5500}
-button{cursor:pointer;border:0;border-radius:10px;padding:12px 15px;background:#ff5500;color:white;font-weight:bold}
-button.secondary{background:#292929}
-button.danger{background:#321b18;color:#ff9b83}
-.searchrow{display:flex;gap:9px;margin-top:18px}
-.searchrow button{white-space:nowrap}
-.tabs{display:flex;gap:9px;overflow-x:auto;margin-top:25px;padding-bottom:5px}
-.tab{background:#191919;color:#999;white-space:nowrap}
-.tab.active{background:#ff5500;color:white}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:25px}
-.stat{background:#171717;border:1px solid #292929;padding:17px;border-radius:15px}
-.stat strong{display:block;font-size:26px;margin-top:8px}
-.stat span{color:#999;font-size:12px}
-.track{background:#171717;border:1px solid #292929;border-radius:15px;padding:14px;margin-top:12px;display:flex;align-items:center;gap:13px}
-.cover{width:58px;height:58px;flex-shrink:0;border-radius:11px;background:linear-gradient(135deg,#ff5500,#331308);display:grid;place-items:center;font-size:25px}
-.track-info{flex:1;min-width:0}
-.track-info strong{display:block;overflow-wrap:anywhere;font-size:14px}
-.track-info small{display:block;color:#888;margin-top:6px;overflow-wrap:anywhere;font-size:11px}
-.track-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.track-actions button{padding:9px;font-size:12px}
-.empty{padding:25px 10px;text-align:center;color:#777;background:#151515;border-radius:14px;margin-top:12px}
-.player{margin-top:20px;background:#171717;border:1px solid #292929;padding:15px;border-radius:15px}
-iframe{width:100%;height:166px;border:0;border-radius:10px;margin-top:12px}
-.hidden{display:none}
-footer{text-align:center;color:#555;font-size:12px;padding:30px}
-@media(max-width:550px){
-header{padding:0 20px}
-main{padding:25px 18px}
-h1{font-size:28px}
-.searchrow{flex-direction:column}
-.searchrow button{width:100%}
-.track{gap:9px;padding:10px}
-.cover{width:48px;height:48px}
-.track-actions{gap:4px}
-.track-actions button{padding:8px}
-}
+body{background:radial-gradient(ellipse at 50% -20%,#2b130a 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh;padding-bottom:110px}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;background:var(--orange);color:white;font-weight:750;transition:.18s}button:hover{filter:brightness(1.13);transform:translateY(-1px)}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.secondary{background:#292929;color:#eee}button.ghost{background:transparent;border:1px solid var(--line);color:#ddd}button.danger{background:#351b18;color:#ffad99}
+input{width:100%;padding:14px 15px;background:#171717;border:1px solid #303030;border-radius:12px;color:white;outline:none;min-width:0}input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff55001c}
+header{height:70px;padding:0 max(5%,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#090909d9;backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}
+.logo{font-size:22px;font-weight:950;letter-spacing:1.5px}.logo span{color:var(--orange)}.version{font-size:10px;color:#777;border:1px solid #333;border-radius:20px;padding:5px 8px;margin-left:8px;vertical-align:middle}
+main{max-width:1100px;margin:auto;padding:35px 5%}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}.eyebrow{color:var(--orange2);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.5px;margin-bottom:8px}h2{font-size:19px;margin-bottom:14px}h3{font-size:15px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.section{margin-top:30px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}.stat{background:linear-gradient(145deg,#1c1c1c,#111);border:1px solid var(--line);padding:17px;border-radius:16px}.stat span{color:#999;font-size:10px;font-weight:800;letter-spacing:1px}.stat strong{display:block;font-size:27px;margin-top:7px}
+.searchbox{display:flex;gap:9px;margin-top:15px}.searchbox input{flex:1}.searchbox button{white-space:nowrap}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:27px;padding-bottom:5px}.tab{background:#191919;color:#999;white-space:nowrap;border:1px solid #292929}.tab.active{background:var(--orange);color:white;border-color:var(--orange)}
+.panel{background:#121212;border:1px solid var(--line);border-radius:17px;padding:17px;margin-top:13px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.track{background:linear-gradient(110deg,#191919,#121212);border:1px solid #292929;border-radius:15px;padding:12px;margin-top:10px;display:flex;align-items:center;gap:12px;min-width:0}.cover{width:56px;height:56px;flex-shrink:0;border-radius:12px;background:linear-gradient(135deg,#ff762f,#371308 80%);display:grid;place-items:center;font-size:23px;color:#fff}.track-info{flex:1;min-width:0}.track-info strong{display:block;font-size:13px;overflow-wrap:anywhere}.track-info small{display:block;color:#888;margin-top:5px;font-size:11px;overflow-wrap:anywhere}.track-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.track-actions button{padding:9px 10px;font-size:12px;min-width:35px}
+.empty{padding:24px 12px;text-align:center;color:#777;background:#151515;border:1px dashed #303030;border-radius:14px;margin-top:12px;font-size:13px}
+.hidden{display:none!important}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-top:12px}.field label{display:block;color:#aaa;font-size:11px;margin:0 0 7px 3px}
+.playlist-card{background:#171717;border:1px solid #292929;padding:15px;border-radius:15px;margin-top:10px}.playlist-card p{margin-top:6px}.playlist-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}.playlist-actions button{font-size:12px;padding:9px 11px}
+.playerbox{background:linear-gradient(145deg,#1b1b1b,#101010);border:1px solid #303030;padding:16px;border-radius:18px}.now-title{font-size:15px;font-weight:800;margin-top:4px;overflow-wrap:anywhere}.now-sub{font-size:11px;color:#999;margin-top:5px}.playerbox iframe{width:100%;height:166px;border:0;border-radius:11px;margin-top:13px;background:#080808}
+.queue-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #252525;font-size:12px}.queue-row:last-child{border:0}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:#242424;border:1px solid #414141;color:white;padding:12px 17px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30;box-shadow:0 10px 35px #0009}.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{text-align:center;color:#555;font-size:11px;padding:30px 10px}
+.small-note{font-size:11px;color:#777;line-height:1.6;margin-top:9px}
+@media(max-width:600px){header{padding:0 18px}main{padding:27px 17px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.searchbox{flex-wrap:wrap}.searchbox input{flex-basis:100%}.searchbox button{flex:1}.track{gap:8px;padding:9px}.cover{width:46px;height:46px}.track-actions{gap:4px}.track-actions button{padding:8px;min-width:31px}.grid2{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">NEXUS <span>SOUND</span></div>
-<div style="color:#ff5500;font-weight:bold">N</div>
-</header>
-
+<header><div class="logo">NEXUS <span>SOUND</span><span class="version">4.0</span></div><div style="color:var(--orange);font-weight:900;letter-spacing:2px">N</div></header>
 <main>
-<h1>Моя библиотека.</h1>
-<p class="muted">Всё, что ты любишь, в одном месте.</p>
-
+<section class="hero"><div><div class="eyebrow">Your personal music space</div><h1>Твоя музыка.<br>Твои правила.</h1><p class="muted">Собирай любимые треки, создавай плейлисты и слушай в одном месте.</p></div><button class="ghost" id="exportBtn">Экспорт библиотеки ↗</button></section>
 <div class="stats">
-<div class="stat">
-<span>ИЗБРАННОЕ</span>
-<strong id="favCount">0</strong>
+<div class="stat"><span>ИЗБРАННОЕ</span><strong id="favCount">0</strong></div>
+<div class="stat"><span>ПЛЕЙЛИСТЫ</span><strong id="playlistCount">0</strong></div>
+<div class="stat"><span>В ИСТОРИИ</span><strong id="recentCount">0</strong></div>
 </div>
-<div class="stat">
-<span>ПЛЕЙЛИСТЫ</span>
-<strong id="playlistCount">0</strong>
-</div>
-</div>
-
 <section class="section">
-<h2>Найти музыку</h2>
-<div class="searchrow">
-<input id="search" placeholder="Найти в своей библиотеке">
-<button onclick="searchMusic()">Найти</button>
-<button class="secondary" onclick="searchSoundCloud()">SoundCloud</button>
-</div>
-<p class="muted" style="margin-top:9px">Поиск ищет среди сохранённых треков. Для поиска по всему каталогу открой официальный SoundCloud.</p>
-<div id="searchResultsSection" class="section hidden">
-<h2>Результаты поиска</h2>
-<div id="searchResults"></div>
-</div>
+<h2>⌕ Поиск по библиотеке</h2>
+<div class="searchbox"><input id="search" placeholder="Название или ссылка на сохранённый трек"><button id="clearSearch" class="secondary">Очистить</button><button id="soundcloudSearch">SoundCloud ↗</button></div>
+<p class="small-note">Внутренний поиск работает по сохранённым трекам. Поиск по полному каталогу открывается на официальном сайте SoundCloud.</p>
+<div id="searchResultsSection" class="hidden"><div class="panel"><div class="panel-head"><h3>Результаты</h3><span class="muted" id="resultCount"></span></div><div id="searchResults"></div></div></div>
 </section>
-
-<div class="tabs">
-<button class="tab active" data-tab="favorites">♡ Избранное</button>
-<button class="tab" data-tab="playlists">♫ Плейлисты</button>
-<button class="tab" data-tab="recent">◷ Недавние</button>
-</div>
-
-<section id="favoritesSection" class="section">
-<h2>Избранное</h2>
-<div id="favoritesList"></div>
-</section>
-
+<nav class="tabs">
+<button class="tab active" data-tab="favorites">♡ Избранное</button><button class="tab" data-tab="playlists">♫ Плейлисты</button><button class="tab" data-tab="recent">◷ Недавние</button><button class="tab" data-tab="queue">☷ Очередь</button><button class="tab" data-tab="settings">⚙ Данные</button>
+</nav>
+<section id="favoritesSection" class="section"><div class="panel-head"><h2>Избранное</h2><button class="ghost" id="sortFavorites">Сначала новые ↕</button></div><div id="favoritesList"></div></section>
 <section id="playlistsSection" class="section hidden">
-<h2>Мои плейлисты</h2>
-<div class="searchrow">
-<input id="playlistName" placeholder="Название нового плейлиста">
-<button onclick="createPlaylist()">Создать</button>
+<h2>Мои плейлисты</h2><div class="searchbox"><input id="playlistName" placeholder="Например, Night Drive"><button id="createPlaylist">＋ Создать</button></div>
+<div id="playlistsList"></div><div id="playlistTracks"></div>
+</section>
+<section id="recentSection" class="section hidden"><div class="panel-head"><h2>Недавно прослушанные</h2><button class="danger" id="clearRecent">Очистить историю</button></div><div id="recentList"></div></section>
+<section id="queueSection" class="section hidden"><div class="panel-head"><h2>Очередь воспроизведения</h2><button class="secondary" id="clearQueue">Очистить</button></div><p class="muted">Добавляй треки в очередь через кнопку ☷ в карточке.</p><div id="queueList"></div></section>
+<section id="settingsSection" class="section hidden">
+<h2>Управление библиотекой</h2><div class="panel">
+<h3>Резервная копия</h3><p class="muted" style="margin-top:6px">Экспортируй избранное, плейлисты и историю в JSON. Потом сможешь импортировать файл на другом устройстве.</p>
+<div class="searchbox"><button id="exportBtn2">Скачать резервную копию</button><button class="secondary" id="importBtn">Импортировать JSON</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div>
 </div>
-<div id="playlistsList"></div>
-<div id="playlistTracks"></div>
+<div class="panel"><h3>Горячие клавиши</h3><p class="muted" style="margin-top:7px">Enter — поиск по библиотеке · Esc — очистить поиск</p></div>
+<div class="panel"><h3>Хранилище</h3><p class="muted" style="margin-top:7px">Данные сохраняются локально в браузере на этом устройстве. Очистка данных браузера может удалить библиотеку — делай резервные копии.</p></div>
 </section>
-
-<section id="recentSection" class="section hidden">
-<h2>Недавно прослушанные</h2>
-<div id="recentList"></div>
-</section>
-
 <section class="section">
-<h2>Добавить трек</h2>
-<p class="muted">Вставь ссылку на публикацию SoundCloud.</p>
-<div class="searchrow">
-<input id="trackUrl" placeholder="https://soundcloud.com/...">
-<button onclick="addTrack()">Добавить</button>
+<div class="panel-head"><h2>Добавить трек</h2><span class="muted">SoundCloud URL</span></div>
+<div class="panel">
+<div class="field"><label for="trackUrl">ССЫЛКА НА ТРЕК</label><input id="trackUrl" placeholder="https://soundcloud.com/artist/track"></div>
+<div class="field"><label for="trackTitle">НАЗВАНИЕ (НЕОБЯЗАТЕЛЬНО)</label><input id="trackTitle" placeholder="Название трека"></div>
+<div class="searchbox"><button id="addTrack">＋ Добавить в избранное</button><button class="secondary" id="addToQueueDirect">Добавить в очередь</button></div>
+<p class="small-note">При воспроизведении используется официальный встроенный плеер SoundCloud. Доступность трека и рекламы определяется SoundCloud.</p>
 </div>
 </section>
-
 <section class="section">
-<h2>Сейчас играет</h2>
-<div class="player">
-<p id="playingTitle" class="muted">Выбери трек для воспроизведения</p>
-<div id="player"></div>
-</div>
+<div class="panel-head"><h2>Сейчас играет</h2><span class="muted" id="playerStatus">Ожидание</span></div>
+<div class="playerbox"><div class="eyebrow">NEXUS PLAYER</div><div class="now-title" id="playingTitle">Выбери трек для воспроизведения</div><div class="now-sub" id="playingSub">SoundCloud embedded player</div><div id="player"></div><div class="playlist-actions"><button class="secondary" id="playPrevious">◀ Предыдущий</button><button id="playNext">Следующий ▶</button><button class="ghost" id="stopPlayer">Остановить</button></div></div>
 </section>
-
 </main>
-
-<footer>NEXUS SOUND · YOUR MUSIC SPACE</footer>
-
+<div class="footer">NEXUS SOUND 4.0 · YOUR MUSIC SPACE</div><div id="toast" class="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
-
-function read(key,fallback){
-try{return JSON.parse(localStorage.getItem(key))||fallback}
-catch(e){return fallback}
-}
-
-function save(key,value){
-localStorage.setItem(key,JSON.stringify(value));
-}
-
-function validUrl(url){
-try{
-const u=new URL(url);
-return ['soundcloud.com','www.soundcloud.com'].includes(u.hostname)
-&&u.pathname.split('/').filter(Boolean).length>=2;
-}catch(e){return false}
-}
-
-let favorites=read('nexusFavorites',[]);
-let playlists=read('nexusPlaylists',[]);
-let recent=read('nexusRecent',[]);
-let selectedPlaylist=null;
-
-function titleOf(url){
-return decodeURIComponent(url.split('/').filter(Boolean).pop()||'Трек')
-.replace(/[-_]/g,' ');
-}
-
-function searchMusic(){
-const q=$('search').value.trim().toLowerCase();
-if(!q){
-$('searchResultsSection').classList.add('hidden');
-return;
-}
-const all=[...new Set([
-...favorites,
-...recent,
-...playlists.flatMap(p=>p.tracks)
-])];
-const matches=all.filter(url=>
-titleOf(url).toLowerCase().includes(q)||url.toLowerCase().includes(q)
-);
-$('searchResultsSection').classList.remove('hidden');
-renderTracks($('searchResults'),matches,true);
-if(!matches.length){
-$('searchResults').innerHTML='<div class="empty">Ничего не найдено в твоей библиотеке. Попробуй поискать в SoundCloud.</div>';
-}
-}
-
-function searchSoundCloud(){
-const q=$('search').value.trim();
-if(!q){
-alert('Сначала введи название трека или исполнителя');
-return;
-}
-window.location.href='https://soundcloud.com/search?q='+encodeURIComponent(q);
-}
-
-$('search').addEventListener('input',searchMusic);
-$('search').addEventListener('keydown',e=>{
-if(e.key==='Enter')searchMusic();
-});
-
-function playTrack(url){
-if(!validUrl(url)){
-alert('Некорректная ссылка SoundCloud');
-return;
-}
-
-$('playingTitle').textContent=titleOf(url);
-$('player').innerHTML='';
-
-const frame=document.createElement('iframe');
-frame.title='SoundCloud music player';
-frame.allow='autoplay';
-frame.src='https://w.soundcloud.com/player/?url='+
-encodeURIComponent(url)+'&auto_play=true&visual=true&color=%23ff5500';
-
-$('player').appendChild(frame);
-
-recent=[url,...recent.filter(x=>x!==url)].slice(0,30);
-save('nexusRecent',recent);
-renderAll();
-}
-
-function addTrack(){
-const url=$('trackUrl').value.trim();
-if(!validUrl(url)){
-alert('Введи корректную ссылку SoundCloud');
-return;
-}
-if(!favorites.includes(url)){
-favorites.unshift(url);
-save('nexusFavorites',favorites);
-}
-$('trackUrl').value='';
-renderAll();
-alert('Трек добавлен в избранное!');
-}
-
-function removeFavorite(url){
-favorites=favorites.filter(x=>x!==url);
-save('nexusFavorites',favorites);
-renderAll();
-}
-
-function createPlaylist(){
-const name=$('playlistName').value.trim();
-if(!name){
-alert('Введи название плейлиста');
-return;
-}
-playlists.push({id:Date.now(),name:name,tracks:[]});
-save('nexusPlaylists',playlists);
-$('playlistName').value='';
-renderAll();
-}
-
-function addToPlaylist(url,id){
-const list=playlists.find(x=>x.id===id);
-if(!list)return;
-if(list.tracks.includes(url)){
-alert('Трек уже есть в плейлисте');
-return;
-}
-list.tracks.push(url);
-save('nexusPlaylists',playlists);
-renderAll();
-}
-
-function deletePlaylist(id){
-playlists=playlists.filter(x=>x.id!==id);
-if(selectedPlaylist===id)selectedPlaylist=null;
-save('nexusPlaylists',playlists);
-renderAll();
-}
-
-function openPlaylist(id){
-selectedPlaylist=id;
-renderAll();
-}
-
-function renderTracks(container,tracks,showFavorite){
-container.innerHTML='';
-if(!tracks.length){
-container.innerHTML='<div class="empty">Пока здесь пусто</div>';
-return;
-}
-
-tracks.forEach(url=>{
-const card=document.createElement('div');
-card.className='track';
-
-const cover=document.createElement('div');
-cover.className='cover';
-cover.textContent='♫';
-
-const info=document.createElement('div');
-info.className='track-info';
-const name=document.createElement('strong');
-name.textContent=titleOf(url);
-const source=document.createElement('small');
-source.textContent='SoundCloud';
-info.append(name,source);
-
-const actions=document.createElement('div');
-actions.className='track-actions';
-
-const play=document.createElement('button');
-play.textContent='▶';
-play.onclick=()=>playTrack(url);
-actions.append(play);
-
-if(showFavorite){
-const fav=document.createElement('button');
-fav.className='secondary';
-fav.textContent='♥';
-fav.onclick=()=>removeFavorite(url);
-actions.append(fav);
-}
-
-const add=document.createElement('button');
-add.className='secondary';
-add.textContent='+';
-add.title='Добавить в плейлист';
-add.onclick=()=>{
-if(!playlists.length){
-alert('Сначала создай плейлист');
-return;
-}
-const id=prompt('Введи ID плейлиста:\n'+
-playlists.map(p=>p.name+' — '+p.id).join('\n'));
-if(id)addToPlaylist(url,Number(id));
-};
-actions.append(add);
-
-card.append(cover,info,actions);
-container.append(card);
-});
-}
-
-function renderAll(){
-$('favCount').textContent=favorites.length;
-$('playlistCount').textContent=playlists.length;
-
-renderTracks($('favoritesList'),favorites,true);
-renderTracks($('recentList'),recent,false);
-
-const pl=$('playlistsList');
-pl.innerHTML='';
-
-if(!playlists.length){
-pl.innerHTML='<div class="empty">Создай свой первый плейлист</div>';
-}
-
-playlists.forEach(p=>{
-const card=document.createElement('div');
-card.className='card';
-card.style.cssText='background:#171717;border:1px solid #292929;padding:16px;border-radius:14px;margin-top:12px';
-
-const title=document.createElement('strong');
-title.textContent='♫ '+p.name;
-const count=document.createElement('p');
-count.className='muted';
-count.textContent=p.tracks.length+' треков';
-
-const open=document.createElement('button');
-open.textContent='Открыть';
-open.style.marginTop='12px';
-open.onclick=()=>openPlaylist(p.id);
-
-const del=document.createElement('button');
-del.textContent='Удалить';
-del.className='danger';
-del.style.margin='12px 0 0 8px';
-del.onclick=()=>deletePlaylist(p.id);
-
-card.append(title,count,open,del);
-pl.append(card);
-});
-
-const selected=playlists.find(p=>p.id===selectedPlaylist);
-$('playlistTracks').innerHTML='';
-if(selected){
-const heading=document.createElement('h2');
-heading.textContent=selected.name;
-heading.style.marginTop='25px';
-const trackContainer=document.createElement('div');
-$('playlistTracks').append(heading,trackContainer);
-renderTracks(trackContainer,selected.tracks,false);
-}
-}
-
-document.querySelectorAll('.tab').forEach(button=>{
-button.onclick=()=>{
-document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-button.classList.add('active');
-
-['favorites','playlists','recent'].forEach(name=>{
-$(name+'Section').classList.toggle('hidden',name!==button.dataset.tab);
-});
-};
-});
-
+function read(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch(e){return fallback}}
+function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){notify('Не удалось сохранить данные браузера')}}
+function notify(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove('show'),2400)}
+function validUrl(value){try{const u=new URL(value);return ['soundcloud.com','www.soundcloud.com','m.soundcloud.com'].includes(u.hostname)&&u.protocol==='https:'&&u.pathname.split('/').filter(Boolean).length>=2}catch(e){return false}}
+let favorites=read('nexusFavorites',[]),playlists=read('nexusPlaylists',[]),recent=read('nexusRecent',[]),meta=read('nexusTrackMeta',{}),queue=read('nexusQueue',[]),selectedPlaylist=null,currentUrl=null,historyIndex=-1,sortNewest=true;
+if(!Array.isArray(favorites))favorites=[];if(!Array.isArray(playlists))playlists=[];if(!Array.isArray(recent))recent=[];if(!Array.isArray(queue))queue=[];
+playlists=playlists.filter(p=>p&&typeof p==='object'&&Array.isArray(p.tracks)).map(p=>({...p,id:p.id??Date.now()+Math.random(),name:String(p.name||'Мой плейлист')}));
+function titleOf(url){if(meta[url]?.title)return meta[url].title;try{return decodeURIComponent(new URL(url).pathname.split('/').filter(Boolean).pop()||'Трек').replace(/[-_]/g,' ')}catch(e){return 'Трек'}}
+function persist(){save('nexusFavorites',favorites);save('nexusPlaylists',playlists);save('nexusRecent',recent);save('nexusTrackMeta',meta);save('nexusQueue',queue)}
+function uniqueTracks(){return [...new Set([...favorites,...recent,...queue,...playlists.flatMap(p=>p.tracks)])]}
+function makeTrack(url,options={}){if(!validUrl(url))return null;const card=document.createElement('article');card.className='track';const cover=document.createElement('div');cover.className='cover';cover.textContent='♫';const info=document.createElement('div');info.className='track-info';const title=document.createElement('strong');title.textContent=titleOf(url);const sub=document.createElement('small');sub.textContent=meta[url]?.artist||'SoundCloud · '+new URL(url).hostname;info.append(title,sub);const actions=document.createElement('div');actions.className='track-actions';
+const addButton=(label,cls,fn,titleText)=>{const b=document.createElement('button');b.textContent=label;b.className=cls||'secondary';if(titleText)b.title=titleText;b.onclick=fn;actions.append(b)};
+addButton('▶','',()=>playTrack(url),'Воспроизвести');
+addButton(favorites.includes(url)?'♥':'♡','secondary',()=>toggleFavorite(url),favorites.includes(url)?'Убрать из избранного':'В избранное');
+addButton('☷','secondary',()=>enqueue(url),'В очередь');
+addButton('+','secondary',()=>choosePlaylist(url),'В плейлист');
+if(options.remove)addButton('×','danger',()=>options.remove(url),'Удалить');
+card.append(cover,info,actions);return card}
+function renderTracks(target,tracks,emptyText='Пока здесь пусто',options={}){target.innerHTML='';const clean=tracks.filter(validUrl);if(!clean.length){target.innerHTML='<div class="empty">'+emptyText+'</div>';return}clean.forEach(url=>target.append(makeTrack(url,options)))}
+function renderAll(){favorites=favorites.filter(validUrl);recent=recent.filter(validUrl);queue=queue.filter(validUrl);$('favCount').textContent=favorites.length;$('playlistCount').textContent=playlists.length;$('recentCount').textContent=recent.length;renderTracks($('favoritesList'),sortNewest?favorites:[...favorites].reverse(),'Добавь первый трек по ссылке',{remove:removeFavorite});renderTracks($('recentList'),recent,'Здесь появятся треки, которые ты запускал');renderTracks($('queueList'),queue,'Очередь пока пуста',{remove:removeQueue});renderPlaylists();renderSearch();persist()}
+function renderPlaylists(){const root=$('playlistsList');root.innerHTML='';if(!playlists.length)root.innerHTML='<div class="empty">Создай свой первый плейлист</div>';playlists.forEach(p=>{const c=document.createElement('div');c.className='playlist-card';const h=document.createElement('h3');h.textContent='♫ '+p.name;const desc=document.createElement('p');desc.className='muted';desc.textContent=p.tracks.length+' треков';const row=document.createElement('div');row.className='playlist-actions';const open=document.createElement('button');open.textContent=selectedPlaylist===p.id?'Открыт':'Открыть';open.onclick=()=>{selectedPlaylist=p.id;renderPlaylists()};const del=document.createElement('button');del.textContent='Удалить';del.className='danger';del.onclick=()=>{if(confirm('Удалить плейлист «'+p.name+'»?')){playlists=playlists.filter(x=>x.id!==p.id);if(selectedPlaylist===p.id)selectedPlaylist=null;renderAll()}};row.append(open,del);c.append(h,desc,row);root.append(c)});const area=$('playlistTracks');area.innerHTML='';const chosen=playlists.find(p=>p.id===selectedPlaylist);if(chosen){const h=document.createElement('h2');h.style.marginTop='25px';h.textContent=chosen.name;const list=document.createElement('div');area.append(h,list);renderTracks(list,chosen.tracks,'В этом плейлисте пока нет треков',{remove:url=>{chosen.tracks=chosen.tracks.filter(x=>x!==url);renderAll()}})}}
+function renderSearch(){const q=$('search').value.trim().toLowerCase();if(!q){$('searchResultsSection').classList.add('hidden');return}const found=uniqueTracks().filter(url=>titleOf(url).toLowerCase().includes(q)||url.toLowerCase().includes(q)||(meta[url]?.artist||'').toLowerCase().includes(q));$('searchResultsSection').classList.remove('hidden');$('resultCount').textContent=found.length+' найдено';renderTracks($('searchResults'),found,'Совпадений нет')}
+function searchSoundCloud(){const q=$('search').value.trim();if(!q){notify('Введи название для поиска');return}location.href='https://soundcloud.com/search?q='+encodeURIComponent(q)}
+function playTrack(url){if(!validUrl(url)){notify('Некорректная ссылка SoundCloud');return}currentUrl=url;historyIndex=recent.indexOf(url);$('playingTitle').textContent=titleOf(url);$('playingSub').textContent=meta[url]?.artist||url;$('playerStatus').textContent='Загружен';$('player').innerHTML='';const f=document.createElement('iframe');f.title='SoundCloud player';f.allow='autoplay';f.loading='lazy';f.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(url)+'&auto_play=true&visual=true&color=%23ff5500';$('player').append(f);recent=[url,...recent.filter(x=>x!==url)].slice(0,50);if(queue[0]===url)queue.shift();renderAll()}
+function toggleFavorite(url){favorites=favorites.includes(url)?favorites.filter(x=>x!==url):[url,...favorites];renderAll();notify(favorites.includes(url)?'Добавлено в избранное':'Удалено из избранного')}
+function removeFavorite(url){favorites=favorites.filter(x=>x!==url);renderAll()}
+function enqueue(url){if(!queue.includes(url)){queue.push(url);renderAll();notify('Добавлено в очередь')}else notify('Трек уже в очереди')}
+function removeQueue(url){queue=queue.filter(x=>x!==url);renderAll()}
+function playFromQueue(){if(!queue.length){notify('Очередь пуста');return}playTrack(queue[0])}
+function choosePlaylist(url){if(!playlists.length){notify('Сначала создай плейлист');$('playlistName').focus();return}const options=playlists.map((p,i)=>(i+1)+'. '+p.name).join('\n');const answer=prompt('В какой плейлист добавить? Введи номер:\n'+options);if(answer===null)return;const p=playlists[Number(answer)-1];if(!p){notify('Неверный номер плейлиста');return}if(!p.tracks.includes(url))p.tracks.push(url);renderAll();notify('Добавлено в «'+p.name+'»')}
+function createPlaylist(){const name=$('playlistName').value.trim();if(!name){notify('Введи название плейлиста');return}playlists.unshift({id:Date.now(),name,tracks:[]});$('playlistName').value='';selectedPlaylist=playlists[0].id;renderAll();notify('Плейлист создан')}
+function addTrack(toQueue=false){const url=$('trackUrl').value.trim();if(!validUrl(url)){notify('Введи корректную ссылку на трек SoundCloud');return}const title=$('trackTitle').value.trim();if(title)meta[url]={...(meta[url]||{}),title};if(toQueue){enqueue(url)}else{if(!favorites.includes(url))favorites.unshift(url);renderAll();notify('Трек добавлен в избранное')}$('trackUrl').value='';$('trackTitle').value=''}
+function exportData(){const data={app:'NEXUS SOUND',version:4,exportedAt:new Date().toISOString(),favorites,playlists,recent,meta,queue};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='nexus-sound-backup.json';a.click();URL.revokeObjectURL(url);notify('Резервная копия подготовлена')}
+function importData(file){const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d||!Array.isArray(d.favorites)||!Array.isArray(d.playlists))throw Error();favorites=d.favorites.filter(validUrl);playlists=d.playlists.filter(p=>p&&Array.isArray(p.tracks)).map(p=>({...p,tracks:p.tracks.filter(validUrl)}));recent=Array.isArray(d.recent)?d.recent.filter(validUrl):[];meta=d.meta&&typeof d.meta==='object'?d.meta:{};queue=Array.isArray(d.queue)?d.queue.filter(validUrl):[];selectedPlaylist=null;renderAll();notify('Библиотека успешно импортирована')}catch(e){notify('Не удалось прочитать этот файл резервной копии')}};reader.readAsText(file)}
+function switchTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));['favorites','playlists','recent','queue','settings'].forEach(x=>$(x+'Section').classList.toggle('hidden',x!==name))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+$('search').addEventListener('input',renderSearch);$('search').addEventListener('keydown',e=>{if(e.key==='Enter')renderSearch();if(e.key==='Escape'){$('search').value='';renderSearch()}});
+$('clearSearch').onclick=()=>{$('search').value='';renderSearch();$('search').focus()};$('soundcloudSearch').onclick=searchSoundCloud;
+$('createPlaylist').onclick=createPlaylist;$('playlistName').addEventListener('keydown',e=>{if(e.key==='Enter')createPlaylist()});
+$('addTrack').onclick=()=>addTrack(false);$('addToQueueDirect').onclick=()=>addTrack(true);$('trackUrl').addEventListener('keydown',e=>{if(e.key==='Enter')addTrack(false)});
+$('clearRecent').onclick=()=>{if(confirm('Очистить историю прослушиваний?')){recent=[];renderAll()}};
+$('clearQueue').onclick=()=>{queue=[];renderAll()};$('playNext').onclick=playFromQueue;
+$('playPrevious').onclick=()=>{if(recent.length>1)playTrack(recent[1]);else notify('Предыдущих треков пока нет')};
+$('stopPlayer').onclick=()=>{$('player').innerHTML='';$('playerStatus').textContent='Остановлен';$('playingTitle').textContent='Воспроизведение остановлено';currentUrl=null};
+$('sortFavorites').onclick=()=>{sortNewest=!sortNewest;$('sortFavorites').textContent=sortNewest?'Сначала новые ↕':'Сначала старые ↕';renderAll()};
+$('exportBtn').onclick=exportData;$('exportBtn2').onclick=exportData;$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''};
+$('playNext').title='Запустить первый трек очереди';$('exportBtn').title='Сохранить библиотеку в JSON';
 renderAll();
 </script>
 </body>
