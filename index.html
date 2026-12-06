@@ -8,38 +8,51 @@
 <title>NEXUS SOUND</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#090909;color:white;font-family:Arial,sans-serif;padding-bottom:35px}
+body{background:#090909;color:#fff;font-family:Arial,sans-serif;padding-bottom:35px}
 header{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #252525}
 .logo{font-size:23px;font-weight:900;letter-spacing:1px}
 .logo span{color:#ff5500}
-main{max-width:850px;margin:auto;padding:35px 6%}
-h1{font-size:34px;margin-bottom:9px}
-.sub{color:#888;margin-bottom:28px}
-.section{margin-top:32px}
+main{max-width:950px;margin:auto;padding:30px 6%}
+h1{font-size:32px;margin-bottom:8px}
 h2{font-size:20px;margin-bottom:15px}
-input{width:100%;padding:16px;background:#171717;border:1px solid #303030;border-radius:12px;color:white;font-size:15px;outline:none}
-input:focus{border-color:#ff5500}
-button{cursor:pointer;border:0;border-radius:10px;padding:14px;background:#ff5500;color:white;font-weight:bold}
-.searchrow{display:flex;gap:9px}
-.searchrow button{white-space:nowrap}
-.card{background:#151515;border:1px solid #292929;border-radius:15px;padding:17px;margin-top:12px}
 .muted{color:#888;font-size:13px;line-height:1.6}
-.player{margin-top:15px}
-iframe{width:100%;height:166px;border:0;border-radius:12px}
-.track{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.track button{padding:10px 13px}
-.track-name{font-weight:bold;overflow-wrap:anywhere}
-.track-url{margin-top:12px}
-.track-url button{width:100%;margin-top:9px}
-.empty{color:#777;padding:18px 0;font-size:14px}
-.remove{background:#292929}
-footer{text-align:center;color:#555;font-size:12px;padding:25px}
-@media(max-width:500px){
+.section{margin-top:32px}
+input{width:100%;padding:15px;background:#171717;border:1px solid #303030;border-radius:12px;color:white;font-size:15px;outline:none}
+input:focus{border-color:#ff5500}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 15px;background:#ff5500;color:white;font-weight:bold}
+button.secondary{background:#292929}
+button.danger{background:#321b18;color:#ff9b83}
+.searchrow{display:flex;gap:9px;margin-top:18px}
+.searchrow button{white-space:nowrap}
+.tabs{display:flex;gap:9px;overflow-x:auto;margin-top:25px;padding-bottom:5px}
+.tab{background:#191919;color:#999;white-space:nowrap}
+.tab.active{background:#ff5500;color:white}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:25px}
+.stat{background:#171717;border:1px solid #292929;padding:17px;border-radius:15px}
+.stat strong{display:block;font-size:26px;margin-top:8px}
+.stat span{color:#999;font-size:12px}
+.track{background:#171717;border:1px solid #292929;border-radius:15px;padding:14px;margin-top:12px;display:flex;align-items:center;gap:13px}
+.cover{width:58px;height:58px;flex-shrink:0;border-radius:11px;background:linear-gradient(135deg,#ff5500,#331308);display:grid;place-items:center;font-size:25px}
+.track-info{flex:1;min-width:0}
+.track-info strong{display:block;overflow-wrap:anywhere;font-size:14px}
+.track-info small{display:block;color:#888;margin-top:6px;overflow-wrap:anywhere;font-size:11px}
+.track-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.track-actions button{padding:9px;font-size:12px}
+.empty{padding:25px 10px;text-align:center;color:#777;background:#151515;border-radius:14px;margin-top:12px}
+.player{margin-top:20px;background:#171717;border:1px solid #292929;padding:15px;border-radius:15px}
+iframe{width:100%;height:166px;border:0;border-radius:10px;margin-top:12px}
+.hidden{display:none}
+footer{text-align:center;color:#555;font-size:12px;padding:30px}
+@media(max-width:550px){
 header{padding:0 20px}
-main{padding:27px 20px}
-h1{font-size:29px}
+main{padding:25px 18px}
+h1{font-size:28px}
 .searchrow{flex-direction:column}
 .searchrow button{width:100%}
+.track{gap:9px;padding:10px}
+.cover{width:48px;height:48px}
+.track-actions{gap:4px}
+.track-actions button{padding:8px}
 }
 </style>
 </head>
@@ -51,151 +64,316 @@ h1{font-size:29px}
 </header>
 
 <main>
-<h1>Твоя музыка.</h1>
-<p class="sub">Discover your sound.</p>
+<h1>Моя библиотека.</h1>
+<p class="muted">Всё, что ты любишь, в одном месте.</p>
 
-<section>
-<h2>Поиск SoundCloud</h2>
+<div class="stats">
+<div class="stat">
+<span>ИЗБРАННОЕ</span>
+<strong id="favCount">0</strong>
+</div>
+<div class="stat">
+<span>ПЛЕЙЛИСТЫ</span>
+<strong id="playlistCount">0</strong>
+</div>
+</div>
+
+<section class="section">
+<h2>Найти музыку</h2>
 <div class="searchrow">
-<input id="search" placeholder="Название трека или исполнитель...">
+<input id="search" placeholder="Название трека или исполнитель">
 <button onclick="searchMusic()">Найти</button>
 </div>
-<p class="muted" style="margin-top:10px">
-Поиск откроет настоящие результаты SoundCloud.
-</p>
 </section>
 
-<section class="section">
-<h2>Воспроизведение</h2>
-<div class="card">
-<p class="muted">Вставь ссылку на публикацию SoundCloud:</p>
-<div class="track-url">
-<input id="trackUrl" placeholder="https://soundcloud.com/...">
-<button onclick="playTrack()">Загрузить трек</button>
+<div class="tabs">
+<button class="tab active" data-tab="favorites">♡ Избранное</button>
+<button class="tab" data-tab="playlists">♫ Плейлисты</button>
+<button class="tab" data-tab="recent">◷ Недавние</button>
 </div>
-<div id="player" class="player"></div>
-</div>
-</section>
 
-<section class="section">
-<div class="track">
+<section id="favoritesSection" class="section">
 <h2>Избранное</h2>
-<span id="count" class="muted">0 треков</span>
-</div>
-<div id="favorites"></div>
+<div id="favoritesList"></div>
 </section>
+
+<section id="playlistsSection" class="section hidden">
+<h2>Мои плейлисты</h2>
+<div class="searchrow">
+<input id="playlistName" placeholder="Название нового плейлиста">
+<button onclick="createPlaylist()">Создать</button>
+</div>
+<div id="playlistsList"></div>
+<div id="playlistTracks"></div>
+</section>
+
+<section id="recentSection" class="section hidden">
+<h2>Недавно прослушанные</h2>
+<div id="recentList"></div>
+</section>
+
+<section class="section">
+<h2>Добавить трек</h2>
+<p class="muted">Вставь ссылку на публикацию SoundCloud.</p>
+<div class="searchrow">
+<input id="trackUrl" placeholder="https://soundcloud.com/...">
+<button onclick="addTrack()">Добавить</button>
+</div>
+</section>
+
+<section class="section">
+<h2>Сейчас играет</h2>
+<div class="player">
+<p id="playingTitle" class="muted">Выбери трек для воспроизведения</p>
+<div id="player"></div>
+</div>
+</section>
+
 </main>
 
 <footer>NEXUS SOUND · YOUR MUSIC SPACE</footer>
 
 <script>
-const input=document.getElementById('trackUrl');
-const player=document.getElementById('player');
+const $=id=>document.getElementById(id);
 
-function searchMusic(){
-const q=document.getElementById('search').value.trim();
-if(!q)return;
-
-window.location.href =
-'https://soundcloud.com/search?q='+
-encodeURIComponent(q);
+function read(key,fallback){
+try{return JSON.parse(localStorage.getItem(key))||fallback}
+catch(e){return fallback}
 }
 
-document.getElementById('search').addEventListener('keydown',e=>{
-if(e.key==='Enter')searchMusic();
-});
+function save(key,value){
+localStorage.setItem(key,JSON.stringify(value));
+}
 
 function validUrl(url){
 try{
 const u=new URL(url);
-return (u.hostname==='soundcloud.com'||
-u.hostname==='www.soundcloud.com') &&
-u.pathname.split('/').filter(Boolean).length>=2;
-}catch(e){return false;}
+return ['soundcloud.com','www.soundcloud.com'].includes(u.hostname)
+&&u.pathname.split('/').filter(Boolean).length>=2;
+}catch(e){return false}
 }
+
+let favorites=read('nexusFavorites',[]);
+let playlists=read('nexusPlaylists',[]);
+let recent=read('nexusRecent',[]);
+let selectedPlaylist=null;
+
+function titleOf(url){
+return decodeURIComponent(url.split('/').filter(Boolean).pop()||'Трек')
+.replace(/[-_]/g,' ');
+}
+
+function searchMusic(){
+const q=$('search').value.trim();
+if(!q)return;
+window.location.href='https://soundcloud.com/search?q='+encodeURIComponent(q);
+}
+
+$('search').addEventListener('keydown',e=>{
+if(e.key==='Enter')searchMusic();
+});
 
 function playTrack(url){
-url=(url||input.value).trim();
 if(!validUrl(url)){
-alert('Вставь корректную ссылку на трек SoundCloud.');
+alert('Некорректная ссылка SoundCloud');
 return;
 }
-input.value=url;
-player.innerHTML='';
+
+$('playingTitle').textContent=titleOf(url);
+$('player').innerHTML='';
+
 const frame=document.createElement('iframe');
+frame.title='SoundCloud music player';
 frame.allow='autoplay';
-frame.title='SoundCloud player';
 frame.src='https://w.soundcloud.com/player/?url='+
-encodeURIComponent(url)+
-'&auto_play=true&visual=true&color=%23ff5500';
-player.appendChild(frame);
+encodeURIComponent(url)+'&auto_play=true&visual=true&color=%23ff5500';
+
+$('player').appendChild(frame);
+
+recent=[url,...recent.filter(x=>x!==url)].slice(0,30);
+save('nexusRecent',recent);
+renderAll();
 }
 
-function getFavorites(){
-try{return JSON.parse(localStorage.getItem('nexusFavorites')||'[]')}
-catch(e){return []}
-}
-
-function saveFavorite(url){
+function addTrack(){
+const url=$('trackUrl').value.trim();
 if(!validUrl(url)){
-alert('Сначала введи ссылку на трек.');
+alert('Введи корректную ссылку SoundCloud');
 return;
 }
-let list=getFavorites();
-if(list.includes(url)){
-alert('Этот трек уже в избранном!');
-return;
+if(!favorites.includes(url)){
+favorites.unshift(url);
+save('nexusFavorites',favorites);
 }
-list.unshift(url);
-localStorage.setItem('nexusFavorites',JSON.stringify(list));
-renderFavorites();
+$('trackUrl').value='';
+renderAll();
+alert('Трек добавлен в избранное!');
 }
 
 function removeFavorite(url){
-let list=getFavorites().filter(x=>x!==url);
-localStorage.setItem('nexusFavorites',JSON.stringify(list));
-renderFavorites();
+favorites=favorites.filter(x=>x!==url);
+save('nexusFavorites',favorites);
+renderAll();
 }
 
-function renderFavorites(){
-const list=getFavorites();
-const container=document.getElementById('favorites');
-document.getElementById('count').textContent=list.length+' треков';
-container.innerHTML='';
-if(!list.length){
-container.innerHTML='<p class="empty">Пока здесь пусто. Добавь свой первый трек!</p>';
+function createPlaylist(){
+const name=$('playlistName').value.trim();
+if(!name){
+alert('Введи название плейлиста');
 return;
 }
-list.forEach(url=>{
+playlists.push({id:Date.now(),name:name,tracks:[]});
+save('nexusPlaylists',playlists);
+$('playlistName').value='';
+renderAll();
+}
+
+function addToPlaylist(url,id){
+const list=playlists.find(x=>x.id===id);
+if(!list)return;
+if(list.tracks.includes(url)){
+alert('Трек уже есть в плейлисте');
+return;
+}
+list.tracks.push(url);
+save('nexusPlaylists',playlists);
+renderAll();
+}
+
+function deletePlaylist(id){
+playlists=playlists.filter(x=>x.id!==id);
+if(selectedPlaylist===id)selectedPlaylist=null;
+save('nexusPlaylists',playlists);
+renderAll();
+}
+
+function openPlaylist(id){
+selectedPlaylist=id;
+renderAll();
+}
+
+function renderTracks(container,tracks,showFavorite){
+container.innerHTML='';
+if(!tracks.length){
+container.innerHTML='<div class="empty">Пока здесь пусто</div>';
+return;
+}
+
+tracks.forEach(url=>{
 const card=document.createElement('div');
-card.className='card';
-const row=document.createElement('div');
-row.className='track';
-const name=document.createElement('div');
-name.className='track-name';
-name.textContent=url.split('/').pop();
+card.className='track';
+
+const cover=document.createElement('div');
+cover.className='cover';
+cover.textContent='♫';
+
+const info=document.createElement('div');
+info.className='track-info';
+const name=document.createElement('strong');
+name.textContent=titleOf(url);
+const source=document.createElement('small');
+source.textContent='SoundCloud';
+info.append(name,source);
+
+const actions=document.createElement('div');
+actions.className='track-actions';
+
 const play=document.createElement('button');
 play.textContent='▶';
 play.onclick=()=>playTrack(url);
-row.append(name,play);
-const remove=document.createElement('button');
-remove.textContent='Удалить';
-remove.className='remove';
-remove.style.marginTop='12px';
-remove.onclick=()=>removeFavorite(url);
-card.append(row,remove);
-container.appendChild(card);
+actions.append(play);
+
+if(showFavorite){
+const fav=document.createElement('button');
+fav.className='secondary';
+fav.textContent='♥';
+fav.onclick=()=>removeFavorite(url);
+actions.append(fav);
+}
+
+const add=document.createElement('button');
+add.className='secondary';
+add.textContent='+';
+add.title='Добавить в плейлист';
+add.onclick=()=>{
+if(!playlists.length){
+alert('Сначала создай плейлист');
+return;
+}
+const id=prompt('Введи ID плейлиста:\n'+
+playlists.map(p=>p.name+' — '+p.id).join('\n'));
+if(id)addToPlaylist(url,Number(id));
+};
+actions.append(add);
+
+card.append(cover,info,actions);
+container.append(card);
 });
 }
 
-const addButton=document.createElement('button');
-addButton.textContent='♡ Добавить в избранное';
-addButton.style.width='100%';
-addButton.style.marginTop='10px';
-addButton.onclick=()=>saveFavorite(input.value);
-document.querySelector('.track-url').appendChild(addButton);
+function renderAll(){
+$('favCount').textContent=favorites.length;
+$('playlistCount').textContent=playlists.length;
 
-renderFavorites();
+renderTracks($('favoritesList'),favorites,true);
+renderTracks($('recentList'),recent,false);
+
+const pl=$('playlistsList');
+pl.innerHTML='';
+
+if(!playlists.length){
+pl.innerHTML='<div class="empty">Создай свой первый плейлист</div>';
+}
+
+playlists.forEach(p=>{
+const card=document.createElement('div');
+card.className='card';
+card.style.cssText='background:#171717;border:1px solid #292929;padding:16px;border-radius:14px;margin-top:12px';
+
+const title=document.createElement('strong');
+title.textContent='♫ '+p.name;
+const count=document.createElement('p');
+count.className='muted';
+count.textContent=p.tracks.length+' треков';
+
+const open=document.createElement('button');
+open.textContent='Открыть';
+open.style.marginTop='12px';
+open.onclick=()=>openPlaylist(p.id);
+
+const del=document.createElement('button');
+del.textContent='Удалить';
+del.className='danger';
+del.style.margin='12px 0 0 8px';
+del.onclick=()=>deletePlaylist(p.id);
+
+card.append(title,count,open,del);
+pl.append(card);
+});
+
+const selected=playlists.find(p=>p.id===selectedPlaylist);
+$('playlistTracks').innerHTML='';
+if(selected){
+const heading=document.createElement('h2');
+heading.textContent=selected.name;
+heading.style.marginTop='25px';
+$('playlistTracks').append(heading);
+renderTracks($('playlistTracks'),selected.tracks,false);
+}
+}
+
+document.querySelectorAll('.tab').forEach(button=>{
+button.onclick=()=>{
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+button.classList.add('active');
+
+['favorites','playlists','recent'].forEach(name=>{
+$(name+'Section').classList.toggle('hidden',name!==button.dataset.tab);
+});
+};
+});
+
+renderAll();
 </script>
 </body>
 </html>
