@@ -446,7 +446,7 @@ $('addTrack').onclick=()=>addTrack(false);$('addToQueueDirect').onclick=()=>addT
 $('clearRecent').onclick=()=>{if(confirm('Очистить историю прослушиваний?')){recent=[];renderAll()}};
 $('clearQueue').onclick=()=>{queue=[];renderAll()};$('playNext').onclick=playFromQueue;
 $('playPrevious').onclick=()=>{if(recent.length>1)playTrack(recent[1]);else notify('Предыдущих треков пока нет')};
-$('stopPlayer').onclick=()=>{$('player').innerHTML='';$('playerStatus').textContent='Остановлен';$('playingTitle').textContent='Воспроизведение остановлено';currentUrl=null};
+$('stopPlayer').onclick=()=>{if(nexusYTPlayer){try{nexusYTPlayer.stopVideo();nexusYTPlayer.destroy()}catch(e){}nexusYTPlayer=null}$('player').innerHTML='';$('playerStatus').textContent='Остановлен';$('playingTitle').textContent='Воспроизведение остановлено';currentUrl=null};
 $('sortFavorites').onclick=()=>{sortNewest=!sortNewest;$('sortFavorites').textContent=sortNewest?'Сначала новые ↕':'Сначала старые ↕';renderAll()};
 $('exportBtn').onclick=exportData;$('exportBtn2').onclick=exportData;$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''};
 $('playNext').title='Запустить первый трек очереди';$('exportBtn').title='Сохранить библиотеку в JSON';
